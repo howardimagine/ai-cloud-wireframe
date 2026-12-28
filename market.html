@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>AI市集產品列表</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+body{background:var(--soft)}
+.top{padding:52px 0 36px}.top h1{font-size:48px;letter-spacing:-1.2px;margin-bottom:18px}.top .find{max-width:640px}
+.lay{display:grid;grid-template-columns:232px 1fr;gap:36px;align-items:start}
+.flt fieldset{border:0;margin:0;padding:0 0 22px}.flt legend{float:left;width:100%;font-weight:700;margin-bottom:4px}
+.flt label{display:flex;gap:10px;align-items:center;padding:5px 0;clear:both;font-size:15px;cursor:pointer;line-height:1.45}.flt label span{margin-left:auto;color:var(--mut);font-size:14px}
+.flt input{width:18px;height:18px;margin:0;accent-color:var(--od);flex:none}.flt summary{font-weight:700;cursor:pointer;padding:10px 0 16px}
+.flt .z{opacity:.5}
+.bar1{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.bar1 b{font-size:20px}.bar1 label{margin-left:auto}
+.bar1 select{min-height:44px;border:1px solid #8A8A8A;border-radius:12px;background:#fff;padding:0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips:not(:empty){padding:14px 0 0}.chips button{border:0;background:#fff;border-radius:999px;min-height:38px;padding:0 16px;font-size:15px}.chips button::after{content:"✕";margin-left:8px;font-size:12px}.chips .clr{background:none;text-decoration:underline;color:var(--od);font-weight:500}.chips .clr::after{content:none}
+#list{display:grid;gap:16px;margin-top:16px}
+.it{display:grid;grid-template-columns:220px 1fr 184px;gap:26px;padding:24px;background:#fff;border-radius:var(--r);position:relative;align-items:start}
+.it svg{border:1px solid var(--line);border-radius:12px}.it h2{font-size:24px;letter-spacing:-.4px}.it h2 a{text-decoration:none}.it h2 a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}.it:hover h2{text-decoration:underline;text-underline-offset:4px}
+.it .tl{font-size:17px;line-height:1.5;margin:2px 0 10px}.it dl{display:grid;grid-template-columns:76px 1fr;font-size:15px;margin-top:14px;line-height:1.75}.it dt{color:var(--mut)}
+.pz{font-size:15px}.pz strong{display:block;font-size:24px;line-height:1.35;letter-spacing:-.5px}.pz p+p{margin-top:8px}.pz .y{font-weight:700}
+.none{padding:48px 0}.tip{background:#fff;border-radius:var(--r);padding:28px;margin-top:16px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}.tip p{flex:1 1 260px}
+@media(max-width:1000px){.top{padding:36px 0 24px}.top h1{font-size:40px}.lay{grid-template-columns:1fr;gap:8px}.it{grid-template-columns:200px 1fr}.pz{grid-column:2}}
+@media(max-width:560px){.top h1{font-size:34px}.it{grid-template-columns:1fr;gap:16px;padding:18px}.pz{grid-column:1}.bar1 label{margin:0}}
+</style></head><body data-p="market">
+<main id="main" class="w"><div class="top"><h1 id="h">AI市集</h1><form class="find" id="f"><input id="q" name="q" aria-label="搜尋產品" placeholder="搜尋產品、供應商或想解決的問題"><button>搜尋</button></form></div>
+<div class="lay"><details class="flt" id="flt" open><summary>篩選條件</summary><div id="fs"></div></details>
+<div><div class="bar1"><b id="n" role="status"></b><label class="sm">排序 <select id="s"><option value="upd">最近更新</option><option value="hot">熱門度</option><option value="rate">使用者評價</option></select></label></div><div class="chips" id="chips"></div><div id="list"></div>
+<div class="tip"><p><b>說說您的需求，由 AI 推薦產品</b><br>登入後可用對話方式描述情況，系統會說明推薦理由。</p><button class="btn" id="ai">試試 AI 推薦</button></div></div></div></main>
+<script src="assets/data.js"></script><script src="assets/site.js"></script><script>{
+const url=p=>F.product+'?id='+p.id;
+const G=[['trial','試用方式',{free:'免費試用',book:'預約體驗'},p=>[p.trial.t]],
+['cat','營運功能',CATS,p=>p.cats],
+['ind','適用行業',['不限產業','製造業','營建工程業','批發及零售業','住宿及餐飲業','醫療保健及社會工作服務業'],p=>p.inds.includes('不限產業')?['*','不限產業']:p.inds],
+['size','公司人數',SIZES,p=>p.sizes.map(i=>SIZES[i])],
+['mode','計價方式',['訂閱制','用量計費','年度授權','一次性買斷'],p=>[p.price.mode]],
+['kind','AI 類型',['大型語言模型','影像模型','語音模型','其他'],p=>[p.kind.split('・')[0]]],
+['deploy','部署方式',['公有雲／API 服務','私有雲部署','地端部署'],p=>p.deploy],
+['test','上架檢測',{1:'有檢測報告'},p=>p.test?['1']:[]],
+['plan','政府計畫實證',['智慧雨林計畫','中企署 SME AI','產發署 AI 工具庫','政府軟體共契'],p=>p.plans]];
+const pairs=o=>Array.isArray(o)?o.map(x=>[x,x]):Object.entries(o);
+const U=new URLSearchParams(location.search),S={};G.forEach(([k])=>S[k]=new Set(U.getAll(k)));
+let q=U.get('q')||'';$('#q').value=q;
+const has=(p,g,set)=>{const v=g[3](p);return !set.size||v.includes('*')||[...set].some(x=>v.includes(x))};
+const text=p=>[p.name,p.tag,p.sup,p.scen,p.solve,...p.feats,...p.cats,...p.inds].join(' ');
+const hit=(p,skip)=>q.trim().split(/\s+/).every(w=>text(p).toLowerCase().includes(w.toLowerCase()))&&G.every(g=>g[0]==skip||has(p,g,S[g[0]]));
+$('#fs').innerHTML=G.map(([k,t,o])=>`<fieldset><legend>${t}</legend>${pairs(o).map(([v,l],i)=>`<label><input type="checkbox" id="${k}${i}" data-k="${k}" value="${v}">${l}<span></span></label>`).join('')}</fieldset>`).join('');
+function draw(){
+ const L=P.filter(p=>hit(p)),s=$('#s').value;L.sort((a,b)=>s=='upd'?b.upd.localeCompare(a.upd):b[s]-a[s]);
+ $('#n').textContent=L.length+' 項產品';
+ $$('#fs input').forEach(i=>{const g=G.find(g=>g[0]==i.dataset.k),n=P.filter(p=>hit(p,g[0])&&has(p,g,new Set([i.value]))).length;i.checked=S[g[0]].has(i.value);i.parentNode.lastChild.textContent=n;i.parentNode.classList.toggle('z',!n&&!i.checked)});
+ const C=$('#chips');C.textContent='';const add=(t,fn,c)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(c)b.className=c;else b.setAttribute('aria-label','移除條件：'+t);b.onclick=()=>{fn();draw()};C.append(b)};
+ if(q)add('「'+q+'」',()=>{q=$('#q').value=''});
+ G.forEach(([k,,o])=>S[k].forEach(v=>add((pairs(o).find(x=>x[0]==v)||[0,v])[1],()=>S[k].delete(v))));
+ if(C.children.length>1)add('清除全部',()=>{q=$('#q').value='';G.forEach(g=>S[g[0]].clear())},'clr');
+ $('#list').innerHTML=L.map(p=>`<article class="it">${art(p.art)}<div><h2><a href="${url(p)}">${p.name}</a></h2><p class="tl">${p.tag}</p><div class="tags">${p.plans.map(t=>`<span class="tag plan">${t}</span>`).join('')}${p.cats.map(t=>`<span class="tag">${t}</span>`).join('')}</div><dl><dt>供應商</dt><dd>${p.sup}（${p.role}）</dd><dt>適用行業</dt><dd>${p.inds.join('、')}</dd><dt>公司人數</dt><dd>${sizeText(p.sizes)}</dd><dt>部署方式</dt><dd>${p.deploy.join('、')}</dd></dl></div><div class="pz"><p><strong>${money(p.price.n)}</strong>${p.price.mode}，${p.price.unit}</p><p class="${p.trial.t=='none'?'mut':'y'}">${trialText(p.trial)}</p>${p.test?'<p>有上架檢測報告</p>':''}<p class="mut">評價 ${p.rate.toFixed(1)}（${p.rn} 則）</p></div></article>`).join('')||'<div class="none"><h2>沒有符合的產品</h2><p>可以移除部分條件，或換個說法搜尋。</p></div>';
+ const u=new URLSearchParams();if(q)u.set('q',q);G.forEach(([k])=>S[k].forEach(v=>u.append(k,v)));try{history.replaceState(0,'',location.pathname+(u+''?'?'+u:''))}catch{}
+}
+$('#fs').onchange=e=>{const i=e.target;S[i.dataset.k][i.checked?'add':'delete'](i.value);draw()};
+$('#s').onchange=draw;$('#f').onsubmit=e=>{e.preventDefault();q=$('#q').value.trim();draw()};
+$('#ai').onclick=()=>loginDialog('登入後使用 AI 推薦','系統會參考公司資料與診斷結果推薦產品，因此需要先登入企業會員。');
+if(innerWidth<=1000)$('#flt').open=false;draw();
+}</script></body></html>

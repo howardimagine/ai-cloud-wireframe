@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>AI雲平台首頁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.hero{background:var(--soft);overflow:hidden;text-align:center}
+.hero .w{padding-top:72px}
+.hero h1{font-size:56px;line-height:1.2;letter-spacing:-1.6px}
+.hero p{font-size:20px;line-height:1.6;max-width:34em;margin:18px auto 30px;text-wrap:balance}
+.hero .find{max-width:640px;margin-inline:auto}
+.hot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin-top:18px;font-size:15px}.hot a{text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:1fr 1.9fr 1fr;gap:20px;align-items:end;padding:56px 0 72px}
+.pic a{display:block;border-radius:var(--r);overflow:hidden;box-shadow:0 10px 32px #0000001a}
+section{padding-top:80px}.hd{display:flex;align-items:baseline;gap:16px;margin-bottom:26px}.hd a{margin-left:auto;flex:none}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cats a{text-decoration:none;padding:28px;background:var(--soft);border-radius:var(--r)}
+.cats b{font-size:22px;letter-spacing:-.3px;display:block;margin-bottom:2px}.cats a:hover b{text-decoration:underline;text-underline-offset:4px}
+/* 滿版淺灰底，與下方深色區塊相接 */
+section:nth-of-type(2){margin-top:80px;padding-bottom:80px;background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-path:inset(0 -100vmax)}
+.new{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.new a{text-decoration:none;background:#fff;border-radius:var(--r);overflow:hidden;padding-bottom:22px}.new svg{margin-bottom:18px}
+.new a>:not(svg){margin-inline:20px}.new b{font-size:20px;display:block}.new p{line-height:1.5}.new .pr{font-weight:700;margin-top:12px}.new a:hover b{text-decoration:underline;text-underline-offset:4px}
+.dark{background:var(--dark);color:#fff;padding:84px 0}
+.dark .w{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}.dark h2{font-size:36px}
+.dark p{margin:16px 0;color:#DEDEDE;max-width:32em}.dark .more{color:#fff}
+.rep{background:#fff;color:var(--ink);border-radius:var(--r);padding:32px}
+.rep .t{display:flex;justify-content:space-between;gap:12px;margin-bottom:26px;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.li a{display:flex;gap:18px;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}.li a:last-child{border:0}.li span{flex:none;color:var(--mut);font-size:15px}
+.diag{background:var(--soft);border-radius:var(--r);padding:44px 48px;display:flex;align-items:center;gap:32px;margin-top:80px}.diag div{flex:1}.diag p{margin-top:6px}.diag .btn{flex:none}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:26px 0 30px}
+.steps li{background:var(--soft);border-radius:var(--r);padding:22px;font-size:15px;line-height:1.55}.steps b{display:block;font-size:18px;margin-bottom:4px}
+.act{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.hero .w{padding-top:48px}.hero h1{font-size:44px}.hero p{font-size:18px}.pic{gap:14px;padding:44px 0 52px}.dark .w,.two{grid-template-columns:1fr;gap:40px}.two{gap:56px}.new,.cats{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.diag{flex-direction:column;align-items:flex-start;padding:30px 28px;gap:20px}}
+@media(max-width:520px){.hero h1{font-size:34px;letter-spacing:-1px}.hero p{font-size:17px}.pic{grid-template-columns:1fr 1fr;gap:12px;padding:36px 0 44px}.pic a{border-radius:12px}.pic a:nth-child(2){grid-column:1/-1;order:-1}section{padding-top:60px}section:nth-of-type(2){margin-top:60px;padding-bottom:60px}.cats{gap:12px}.cats a{padding:20px 18px}.cats b{font-size:19px}.new{grid-template-columns:1fr}.dark{padding:60px 0}.dark h2{font-size:28px}.rep{padding:24px 20px}.hd{flex-wrap:wrap;gap:4px 16px}.hd a{margin-left:0}.li a{flex-direction:column;gap:0}}
+</style></head><body data-p="home">
+<main id="main">
+<div class="hero"><div class="w"><div>
+<h1>找到適合公司的<br>AI 工具，先試再決定</h1>
+<p>產品都經過資格審查與專家審查。價格、使用的模型與檢測報告，都能在產品頁直接查看。</p>
+<form class="find" action="market.html"><input id="q" name="q" aria-label="搜尋產品" placeholder="例如：排班、發票、客服回覆"><button>搜尋</button></form>
+<div class="hot"><span class="mut">常找</span><a href="market.html?q=備料">備料預測</a><a href="market.html?q=客服">客服回覆</a><a href="market.html?q=發票">發票整理</a><a href="market.html?q=會議">會議紀錄</a></div>
+</div><div class="pic" id="pic"></div></div></div>
+
+<section class="w"><div class="hd"><h2>公司哪件事最花時間？</h2><a class="more" href="market.html">看全部產品</a></div><div class="cats" id="cats"></div></section>
+<section class="w"><div class="hd"><h2>最近更新的產品</h2><a class="more" href="market.html?trial=free">只看可免費試用</a></div><div class="new" id="new"></div></section>
+
+<div class="dark"><div class="w"><div><h2>檢測結果公開，不必只聽廠商說</h2>
+<p>AI 對話與影像辨識產品，上架前由專責單位檢測。每項結果用一個數字說明，完整報告可在產品頁下載。</p>
+<p>檢測用來協助您比較，不是認證，也不是上架門檻。</p>
+<a class="more" href="market.html?test=1">看有檢測報告的產品</a></div><div class="rep" id="rep"></div></div></div>
+
+<div class="w"><div class="diag"><div><h2>還不確定需要什麼？</h2><p>回答所屬產業的問卷，了解公司目前的數位化階段，並取得適合的產品建議。</p></div><a class="btn p" href="#" data-x>開始數位診斷</a></div></div>
+
+<section class="w two"><div><div class="hd"><h2>可搭配的政策資源</h2><a class="more" href="#" data-x>看全部</a></div><div class="li">
+<a href="#" data-x>中小企業數位轉型補助（餐飲零售類）<span>受理至 116/02/26</span></a><a href="#" data-x>服務業 AI 導入診斷輔導<span>受理至 116/03/15</span></a><a href="#" data-x>AI 應用人才培訓課程<span>每月開班</span></a></div></div>
+<div><div class="hd"><h2>最新消息</h2><a class="more" href="#" data-x>看全部</a></div><div class="li">
+<a href="#" data-x>AI市集上架遴選開始受理，採梯次審查<span>115/12/24</span></a><a href="#" data-x>上架檢測說明會：對話型與影像辨識產品<span>115/12/18</span></a><a href="#" data-x>模型訓練沙盒使用說明<span>115/12/10</span></a></div></div></section>
+
+<section class="w"><h2>資服業者：讓您的 AI 產品上架</h2>
+<ol class="steps"><li><b>線上申請</b>使用實體工商憑證卡，填寫產品與實績資料</li><li><b>資格審查</b>資料有缺漏時，會以電子郵件通知補件</li><li><b>上架檢測</b>對話型與影像辨識產品適用，並取得檢測報告</li><li><b>專家審查</b>審查應用性、實績、資安與服務水準</li><li><b>核定上架</b>通知後登入平台，完成產品頁內容</li></ol>
+<div class="act"><a class="btn p" href="#" data-x>申請上架</a><a class="btn" href="#" data-x>閱讀上架須知</a></div></section>
+</main>
+<script src="assets/data.js"></script><script src="assets/site.js"></script><script>{
+const by=id=>P.find(p=>p.id==id),url=p=>F.product+'?id='+p.id;
+$('#pic').innerHTML=['gongan','xiangjia','danju'].map(by).map(p=>`<a href="${url(p)}">${art(p.art,p.name+'產品畫面')}</a>`).join('');
+const say=['備料、品檢、工地安全','客服回覆、定價、顧客經營','排班、招募、教育訓練','文件查詢、專利與實驗紀錄','發票、請款、月底結帳','會議紀錄、公文與表單'];
+$('#cats').innerHTML=CATS.map((c,i)=>`<a href="${F.market}?cat=${c}"><b>${c}</b><span class="mut">${say[i]}</span></a>`).join('');
+$('#new').innerHTML=[...P].sort((a,b)=>b.upd.localeCompare(a.upd)).slice(0,4).map(p=>`<a href="${url(p)}">${art(p.art)}<b>${p.name}</b><p class="mut">${p.tag}</p><p class="pr">${money(p.price.n)}<span class="mut sm">　${p.price.mode}</span></p><p class="sm">${trialText(p.trial)}</p></a>`).join('');
+const x=by('xiangjia');$('#rep').innerHTML=`<div class="t"><b>${x.name} ${x.test.ver}</b><span class="mut">${x.test.date} 檢測</span></div>${bars(x.test.items)}`;
+}</script></body></html>

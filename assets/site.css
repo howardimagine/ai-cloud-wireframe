@@ -1,0 +1,66 @@
+/* 線框溝通稿：全灰階，只有每頁最主要的按鈕使用 PwC 橙（--cta）。
+   換色只需改 --cta。
+*/
+:root{color-scheme:light;--cta:#D04A02;--o:#5A5A5A;--od:#222;--ink:#222;--mut:#5F5F5F;--line:#DEDEDE;--soft:#F4F4F4;--tint:#E9E9E9;--dark:#333;--r:20px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}a:hover{color:var(--od)}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{line-height:1.35;text-wrap:balance}
+h2{font-size:30px;letter-spacing:-.6px}h3{font-size:18px}
+svg,img{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #222;outline-offset:2px}
+.w{width:min(1200px,100% - 40px);margin-inline:auto}
+.mut{color:var(--mut)}.sm{font-size:14.5px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:99}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1px solid #8A8A8A;border-radius:999px;background:#fff;color:var(--od);font-weight:500;text-decoration:none;text-align:center}
+.btn:hover{background:var(--tint);color:var(--ink)}
+.btn.p{background:#444;border-color:#444;color:#fff;font-weight:700}.btn.p:hover{background:#222;color:#fff}
+/* PwC 橙：搜尋、申請試用、下載檢測報告 */
+.find button,.cta .btn.p,.test .btn.p{background:var(--cta);border-color:var(--cta);color:#fff}.find button:hover,.cta .btn.p:hover,.test .btn.p:hover{background:#A83C02}
+svg{filter:grayscale(1)}
+.tag{display:inline-block;background:#EBEBEB;border-radius:999px;padding:3px 12px;font-size:13px;line-height:1.6}
+.tag.plan{background:#fff;box-shadow:inset 0 0 0 1px #8A8A8A;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.more{color:var(--od);font-weight:700;text-underline-offset:3px}
+/* 頁首 */
+.demo{background:#222;color:#E8E8E8;font-size:13px;text-align:center;padding:5px 16px}
+header{position:relative;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+header .w{height:60px;display:flex;align-items:center;gap:28px}
+.logo{font-size:20px;font-weight:700;letter-spacing:-.5px;text-decoration:none;flex:none}
+nav.main{display:flex;gap:24px;height:100%}
+nav.main>div{position:relative;height:100%}
+nav.main>div>a,nav.main>div>button{height:100%;display:flex;align-items:center;border:0;border-block:2px solid transparent;background:none;padding:0;font-size:15px;text-decoration:none;white-space:nowrap}
+nav.main .on{border-bottom-color:var(--o);font-weight:700}
+.drop{display:none;position:absolute;top:100%;left:-24px;background:#fff;border:1px solid var(--line);border-radius:0 0 var(--r) var(--r);box-shadow:0 10px 20px #00000014;padding:22px 26px;gap:44px;white-space:nowrap}
+.has:hover .drop,.has.open .drop{display:flex}
+.drop b{display:block;font-size:14px;margin-bottom:10px}.drop a{display:block;text-decoration:none;padding:6px 0;font-size:14.5px}
+.acct{font-size:15px;margin-left:auto;display:flex;align-items:center;gap:16px;white-space:nowrap}
+.acct a{text-decoration:none}.burger{display:none}
+.find{display:flex;border:1px solid #8A8A8A;border-radius:999px;background:#fff;padding:4px;align-items:center}
+.find input{flex:1;border:0;background:none;outline:0;padding:0 16px;min-height:44px;font-size:16px}
+.find:focus-within{border-color:var(--od);box-shadow:0 0 0 3px #0002}
+.find button{border:0;border-radius:999px;color:#fff;font-weight:700;min-height:44px;padding:0 26px;flex:none}
+.crumb{padding:12px 0;font-size:13.5px;color:var(--mut)}.crumb a{text-decoration:none}
+footer{background:var(--soft);border-top:1px solid var(--line);margin-top:72px;padding:34px 0;font-size:14px}
+footer .w{display:grid;gap:12px}footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+/* 檢測長條 */
+.bars{display:grid;gap:24px}
+.bar{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px;align-items:center}
+.bar b{font-size:17px;grid-area:1/2}.bar .n{grid-area:1/1/4/2;font-size:44px;font-weight:700;line-height:1;letter-spacing:-1.5px}.bar .n small{font-size:19px;letter-spacing:0;margin-left:2px}
+.bar i{grid-area:2/2;margin:7px 0;height:6px;border-radius:3px;background:#E4E4E4;overflow:hidden}
+.bar i::before{content:"";display:block;height:100%;width:var(--v);background:var(--o);border-radius:3px}
+.bar span{grid-area:3/2;line-height:1.5;font-size:15px;color:var(--mut)}
+/* 對話框、提示 */
+dialog{border:0;border-radius:var(--r);padding:28px;width:min(440px,calc(100% - 32px));color:var(--ink)}dialog::backdrop{background:#0008}
+dialog h2{font-size:21px;margin-bottom:10px}dialog .row{display:grid;gap:8px;margin-top:20px}
+.toast{position:fixed;left:50%;bottom:28px;translate:-50% 0;background:#222;color:#fff;padding:12px 24px;border-radius:999px;z-index:99;width:max-content;max-width:calc(100% - 32px)}
+@media(max-width:1000px){
+ .burger{display:inline-flex;margin-left:auto}.acct{margin:0}.acct .hide{display:none}header .w{gap:14px}
+ nav.main{display:none;position:absolute;top:100%;left:0;right:0;height:auto;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--line);padding:6px 20px 16px}
+ nav.main.show{display:flex}nav.main>div{height:auto}nav.main>div>a,nav.main>div>button{min-height:46px;width:100%}
+ .drop{position:static;border:0;box-shadow:none;padding:4px 14px 12px;flex-wrap:wrap;gap:18px 34px}.has:hover .drop{display:none}.has.open .drop{display:flex}
+}
+@media(max-width:600px){h2{font-size:25px}.bar{grid-template-columns:76px minmax(0,1fr);column-gap:12px}.bar .n{font-size:34px}.bar .n small{font-size:16px}.find button{padding:0 18px}}
