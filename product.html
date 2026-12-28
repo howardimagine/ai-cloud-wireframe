@@ -37,7 +37,7 @@ const p=P.find(x=>x.id==new URLSearchParams(location.search).get('id'))||P[0],t=
 document.title=p.name+'｜AI市集';
 const kv=a=>`<dl class="kv">${a.filter(x=>x&&x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 const act=tr.t=='free'?'申請免費試用':tr.t=='book'?'預約產品體驗':'私訊供應商';
-const groups=[['產品介紹',['intro','case']],[tr.t=='none'?'價格':'價格與試用',['price','trial']],['檢測與模型',['test','model']],['供應商',['sup','sla']]];
+const groups=[['產品介紹',['intro','case']],['計價方式',['price','trial']],['服務資訊',['test','model','sup','sla']]];
 const sim=P.filter(x=>x!=p).sort((a,b)=>(b.cats.some(c=>p.cats.includes(c))-a.cats.some(c=>p.cats.includes(c)))||b.hot-a.hot).slice(0,3);
 $('#main').innerHTML=`<div class="crumb"><a href="${F.home}">首頁</a>　/　<a href="${F.market}">AI市集</a>　/　<a href="${F.market}?cat=${p.cats[0]}">${p.cats[0]}</a>　/　${p.name}</div>
 <div class="lay"><div>
@@ -56,8 +56,6 @@ ${tr.t!='none'?`<section class="sec" id="trial"><h2>${tr.t=='free'?'免費試用
 ${t.ver!=p.ver?`<div class="note warn">目前產品為 ${p.ver}，以下是 ${t.ver} 的檢測結果。</div>`:''}${bars(t.items)}
 <p class="note">${t.img?`測試影像 ${t.img}。`:''}結果供比較參考，不是認證，也不是上架門檻。測試方式與限制請見報告。</p></div>`:`<p>本年度的上架檢測對象是「大型語言模型對話型」與「影像辨識」產品。${p.name}屬於「${p.kind.replace('・','，')}」，不在檢測範圍，因此沒有檢測報告。</p>`}</section>
 <section class="sec" id="model"><h2>AI 模型</h2>${kv([['AI 類型',p.kind],['使用模型',p.base],['模型開發者',p.dev],['產品版本',`${p.ver}（${p.rel} 發布）`],['部署方式',p.deploy.join('、')],['混合部署',p.hybrid?'支援':'不支援']])}</section>
-</div>
-<div class="panel" role="tabpanel" id="panel3" aria-labelledby="tab3">
 <section class="sec" id="sup"><h2>供應商</h2><p>${p.about}</p><div style="margin-top:16px">${kv([['公司名稱',p.sup+'股份有限公司'],['統一編號','00000000（示意）'],['所在縣市',p.city],['設立日期',p.since],['產品來源',p.role],p.maker&&['原廠',p.maker]])}</div></section>
 ${p.sla?`<section class="sec" id="sla"><h2>服務水準</h2>${kv(p.sla)}</section>`:''}
 </div>
