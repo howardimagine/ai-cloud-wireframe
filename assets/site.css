@@ -1,7 +1,7 @@
 /* 線框溝通稿：全灰階，只有每頁最主要的按鈕使用 PwC 橙（--cta）。
    換色只需改 --cta。
 */
-:root{color-scheme:light;--cta:#D04A02;--o:#5A5A5A;--od:#222;--ink:#222;--mut:#5F5F5F;--line:#DEDEDE;--soft:#F4F4F4;--tint:#E9E9E9;--dark:#333;--r:20px}
+:root{color-scheme:light;--cta:#FD5108;--o:#5A5A5A;--od:#222;--ink:#222;--mut:#5F5F5F;--line:#DEDEDE;--soft:#F4F4F4;--tint:#E9E9E9;--dark:#333;--r:20px}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.65 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -19,7 +19,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .btn:hover{background:var(--tint);color:var(--ink)}
 .btn.p{background:#444;border-color:#444;color:#fff;font-weight:700}.btn.p:hover{background:#222;color:#fff}
 /* PwC 橙：搜尋、申請試用、下載檢測報告 */
-.find button,.cta .btn.p,.test .btn.p{background:var(--cta);border-color:var(--cta);color:#fff}.find button:hover,.cta .btn.p:hover,.test .btn.p:hover{background:#A83C02}
+.find button,.cta .btn.p,.test .btn.p{background:var(--cta);border-color:var(--cta);color:#222}.find button:hover,.cta .btn.p:hover,.test .btn.p:hover{background:#FF7A3D;color:#222}
 svg{filter:grayscale(1)}
 .tag{display:inline-block;background:#EBEBEB;border-radius:999px;padding:3px 12px;font-size:13px;line-height:1.6}
 .tag.plan{background:#fff;box-shadow:inset 0 0 0 1px #8A8A8A;font-weight:500}
@@ -42,7 +42,7 @@ nav.main .on{border-bottom-color:var(--o);font-weight:700}
 .find{display:flex;border:1px solid #8A8A8A;border-radius:999px;background:#fff;padding:4px;align-items:center}
 .find input{flex:1;border:0;background:none;outline:0;padding:0 16px;min-height:44px;font-size:16px}
 .find:focus-within{border-color:var(--od);box-shadow:0 0 0 3px #0002}
-.find button{border:0;border-radius:999px;color:#fff;font-weight:700;min-height:44px;padding:0 26px;flex:none}
+.find button{border:0;border-radius:999px;color:#222;font-weight:700;min-height:44px;padding:0 26px;flex:none}
 .crumb{padding:12px 0;font-size:13.5px;color:var(--mut)}.crumb a{text-decoration:none}
 footer{background:var(--soft);border-top:1px solid var(--line);margin-top:72px;padding:34px 0;font-size:14px}
 footer .w{display:grid;gap:12px}footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
