@@ -48,13 +48,13 @@ $('#main').innerHTML=`<div class="crumb"><a href="${F.home}">首頁</a>　/　<a
 <section class="case" id="case"><h2>應用案例</h2><p>${p.case.who}</p><div class="nums">${p.case.nums.map(([l,n,u,d])=>`<div>${l}<strong>${n}<small>${u}${d?' '+d:''}</small></strong></div>`).join('')}</div><p>${p.case.txt}</p><p class="sm" style="margin-top:12px">成效由供應商提供。</p></section>
 </div>
 <div class="panel" role="tabpanel" id="panel1" aria-labelledby="tab1">
-<section class="sec" id="price"><h2>價格</h2>${kv([['產品價格',`<b>${money(pr.n)}</b>（含稅），${pr.unit}`],['計價方式',pr.mode],...pr.fees.map(([a,b,c])=>[a,`${b}<span class="mut">　${c}</span>`]),!pr.fees.length&&['額外費用','無'],['搭配硬體',pr.hw]])}</section>
+<section class="sec" id="price"><h2>價格</h2>${kv([['產品價格',`<b>${money(pr.n)}</b>（含稅），${pr.unit}`],['計價方式',pr.mode],...pr.fees.map(([a,b,c])=>[a,`${b}<span class="mut">　${c}</span>`]),!pr.fees.length&&['額外費用','無'],['搭配硬體',pr.hw||'無']])}</section>
 ${tr.t!='none'?`<section class="sec" id="trial"><h2>${tr.t=='free'?'免費試用':'預約體驗'}</h2>${kv([[tr.t=='free'?'試用期間':'體驗方式',tr.when],['使用限制',tr.lim],['資料處理',tr.data],['費用','免費']])}<button class="btn p" data-go style="margin-top:18px">${act}</button></section>`:''}
 </div>
 <div class="panel" role="tabpanel" id="panel2" aria-labelledby="tab2">
 <section class="sec" id="test"><h2>上架檢測結果</h2>${t?`<div class="test"><div class="t"><p><b>${p.name} ${t.ver}</b><br><span class="mut sm">${t.date} 檢測${t.task?'，'+t.task:''}</span></p><button class="btn p" data-x="示意：此處下載檢測報告 PDF">下載檢測報告（PDF）</button></div>
-${t.ver!=p.ver?`<div class="note warn">目前產品為 ${p.ver}，以下是 ${t.ver} 的檢測結果。</div>`:''}${bars(t.items)}
-<p class="note">${t.img?`測試影像 ${t.img}。`:''}結果供比較參考，不是認證，也不是上架門檻。測試方式與限制請見報告。</p></div>`:`<p>本年度的上架檢測對象是「大型語言模型對話型」與「影像辨識」產品。${p.name}屬於「${p.kind.replace('・','，')}」，不在檢測範圍，因此沒有檢測報告。</p>`}</section>
+${t.ver!=p.ver?`<div class="note warn">目前產品為 ${p.ver}，以下是 ${t.ver} 的檢測結果。</div>`:''}${levels(t.items)}
+<p class="mut" style="margin-top:26px">詳見檢測報告。</p></div>`:`<p>本年度的上架檢測對象是「大型語言模型對話型」與「影像辨識」產品。${p.name}屬於「${p.kind.replace('・','，')}」，不在檢測範圍，因此沒有檢測報告。</p>`}</section>
 <section class="sec" id="model"><h2>AI 模型</h2>${kv([['AI 類型',p.kind],['使用模型',p.base],['模型開發者',p.dev],['產品版本',`${p.ver}（${p.rel} 發布）`],['部署方式',p.deploy.join('、')],['混合部署',p.hybrid?'支援':'不支援']])}</section>
 <section class="sec" id="sup"><h2>供應商</h2><p>${p.about}</p><div style="margin-top:16px">${kv([['公司名稱',p.sup+'股份有限公司'],['統一編號','00000000（示意）'],['所在縣市',p.city],['設立日期',p.since],['產品來源',p.role],p.maker&&['原廠',p.maker]])}</div></section>
 ${p.sla?`<section class="sec" id="sla"><h2>服務水準</h2>${kv(p.sla)}</section>`:''}

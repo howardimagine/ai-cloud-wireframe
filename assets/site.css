@@ -47,12 +47,9 @@ nav.main .on{border-bottom-color:var(--o);font-weight:700}
 footer{background:var(--soft);border-top:1px solid var(--line);margin-top:72px;padding:34px 0;font-size:14px}
 footer .w{display:grid;gap:12px}footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
 /* 檢測長條 */
-.bars{display:grid;gap:24px}
-.bar{display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px;align-items:center}
-.bar b{font-size:17px;grid-area:1/2}.bar .n{grid-area:1/1/4/2;font-size:44px;font-weight:700;line-height:1;letter-spacing:-1.5px}.bar .n small{font-size:19px;letter-spacing:0;margin-left:2px}
-.bar i{grid-area:2/2;margin:7px 0;height:6px;border-radius:3px;background:#E4E4E4;overflow:hidden}
-.bar i::before{content:"";display:block;height:100%;width:var(--v);background:var(--o);border-radius:3px}
-.bar span{grid-area:3/2;line-height:1.5;font-size:15px;color:var(--mut)}
+.lv{display:grid;gap:22px}.lv div{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:baseline}
+.lv dt{font-size:17px;font-weight:700}.lv dd{margin:0;font-size:17px}
+.lv i{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.lv s{height:8px;background:#E4E4E4}.lv s.on{background:var(--o)}.lv s:first-child{border-radius:4px 0 0 4px}.lv s:last-child{border-radius:0 4px 4px 0}
 /* 對話框、提示 */
 dialog{border:0;border-radius:var(--r);padding:28px;width:min(440px,calc(100% - 32px));color:var(--ink)}dialog::backdrop{background:#0008}
 dialog h2{font-size:21px;margin-bottom:10px}dialog .row{display:grid;gap:8px;margin-top:20px}
@@ -63,4 +60,4 @@ dialog h2{font-size:21px;margin-bottom:10px}dialog .row{display:grid;gap:8px;mar
  nav.main.show{display:flex}nav.main>div{height:auto}nav.main>div>a,nav.main>div>button{min-height:46px;width:100%}
  .drop{position:static;border:0;box-shadow:none;padding:4px 14px 12px;flex-wrap:wrap;gap:18px 34px}.has:hover .drop{display:none}.has.open .drop{display:flex}
 }
-@media(max-width:600px){h2{font-size:25px}.bar{grid-template-columns:76px minmax(0,1fr);column-gap:12px}.bar .n{font-size:34px}.bar .n small{font-size:16px}.find button{padding:0 18px}}
+@media(max-width:600px){h2{font-size:25px}.find button{padding:0 18px}}

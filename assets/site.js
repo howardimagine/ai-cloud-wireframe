@@ -3,7 +3,8 @@ const F={home:'index.html',market:'market.html',product:'product.html'};
 const money=n=>'NT$'+n.toLocaleString('zh-TW');
 const sizeText=a=>a.length==6?'不限規模':a[0]==0?SIZES[a.at(-1)].split('–').at(-1).replace('人','')+' 人以下':a.at(-1)==5?SIZES[a[0]].split('–')[0]+' 人以上':SIZES[a[0]].split('–')[0]+'–'+SIZES[a.at(-1)].split('–').at(-1).replace('人',' 人');
 const trialText=t=>t.t=='free'?'免費試用 '+t.when:t.t=='book'?'可預約體驗':'未提供試用';
-const bars=items=>`<div class="bars">${items.map(([n,t,v])=>`<div class="bar"><b>${n}</b><div class="n">${v}<small>%</small></div><i style="--v:${v}%"></i><span>${t.replace('{n}',v)}</span></div>`).join('')}</div>`;
+const LV={'後標':1,'均標':2,'前標':3};
+const levels=items=>`<dl class="lv">${items.map(([n,v])=>`<div><dt>${n}</dt><dd>${v}</dd>${LV[v]||v[0]=='答'?`<i aria-hidden="true">${[1,2,3].map(k=>`<s${k<=LV[v]?' class="on"':''}></s>`).join('')}</i>`:''}</div>`).join('')}</dl>`;
 /* 產品畫面示意圖 */
 const T=(x,y,s,t,c='#222',w=400,a='start')=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c}" font-weight="${w}" text-anchor="${a}">${t}</text>`;
 const R=(x,y,w,h,c,r=4,e='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${e}/>`;

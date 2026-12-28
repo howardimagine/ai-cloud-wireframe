@@ -47,7 +47,7 @@ section:nth-of-type(2){margin-top:80px;padding-bottom:80px;background:var(--soft
 <section class="w"><div class="hd"><h2>最近更新的產品</h2><a class="more" href="market.html?trial=free">只看可免費試用</a></div><div class="new" id="new"></div></section>
 
 <div class="dark"><div class="w"><div><h2>檢測結果公開，不必只聽廠商說</h2>
-<p>AI 對話與影像辨識產品，上架前由專責單位檢測。每項結果用一個數字說明，完整報告可在產品頁下載。</p>
+<p>AI 對話與影像辨識產品，上架前由數產署指定的檢測單位檢測。對話型產品以前標、均標、後標呈現，完整報告可在產品頁下載。</p>
 <p>檢測用來協助您比較，不是認證，也不是上架門檻。</p>
 <a class="more" href="market.html?test=1">看有檢測報告的產品</a></div><div class="rep" id="rep"></div></div></div>
 
@@ -68,5 +68,5 @@ $('#pic').innerHTML=['gongan','xiangjia','danju'].map(by).map(p=>`<a href="${url
 const say=['備料、品檢、工地安全','客服回覆、定價、顧客經營','排班、招募、教育訓練','文件查詢、專利與實驗紀錄','發票、請款、月底結帳','會議紀錄、公文與表單'];
 $('#cats').innerHTML=CATS.map((c,i)=>`<a href="${F.market}?cat=${c}"><b>${c}</b><span class="mut">${say[i]}</span></a>`).join('');
 $('#new').innerHTML=[...P].sort((a,b)=>b.upd.localeCompare(a.upd)).slice(0,4).map(p=>`<a href="${url(p)}">${art(p.art)}<b>${p.name}</b><p class="mut">${p.tag}</p><p class="pr">${money(p.price.n)}<span class="mut sm">　${p.price.mode}</span></p><p class="sm">${trialText(p.trial)}</p></a>`).join('');
-const x=by('xiangjia');$('#rep').innerHTML=`<div class="t"><b>${x.name} ${x.test.ver}</b><span class="mut">${x.test.date} 檢測</span></div>${bars(x.test.items)}`;
+const x=by('xiangjia');$('#rep').innerHTML=`<div class="t"><b>${x.name} ${x.test.ver}</b><span class="mut">${x.test.date} 檢測</span></div>${levels(x.test.items)}`;
 }</script></body></html>
