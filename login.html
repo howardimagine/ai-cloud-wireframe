@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>登入與註冊｜AI雲平台</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+body{background:var(--soft)}
+#main{max-width:520px;padding-top:52px}
+.card{background:#fff;border-radius:var(--r);padding:40px}
+.card h1{font-size:34px;letter-spacing:-.8px;margin-bottom:6px}.card form{display:grid;gap:18px;margin-top:26px}
+.fd input,.fd select{background:var(--soft)}.fd small{color:var(--mut);font-weight:400;font-size:14px}
+.cap{display:grid;grid-template-columns:1fr 132px;gap:10px;align-items:end}.cap div{height:48px;border-radius:12px;background:repeating-linear-gradient(120deg,#ddd 0 6px,#eee 6px 12px);display:grid;place-items:center;font-weight:700;letter-spacing:6px}
+.alt{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between}
+.sw{margin-top:16px;background:#fff;border-radius:var(--r);padding:22px 40px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.fake{background:var(--tint);border-radius:12px;padding:10px 16px;font-size:14.5px;margin-top:18px}
+.two2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){#main{padding-top:24px}.card{padding:28px 22px}.sw{padding:18px 22px}}
+</style></head><body data-p="login"><main id="main" class="w"></main>
+<script src="assets/data.js"></script><script src="assets/member.js"></script><script src="assets/site.js"></script><script>{
+const U=new URLSearchParams(location.search),n=U.get('next')||'',ok=[F.home,F.market,F.product,F.member].some(f=>n==f||n.startsWith(f+'?')||n.startsWith(f+'#')),next=ok?n:F.member;
+const go=()=>{signIn();location.href=next};
+const fld=(l,v,t='text',h='')=>`<label class="fd">${l}${h?`<small>${h}</small>`:''}<input type="${t}" value="${v}" readonly autocomplete="off"></label>`;
+const fake='<p class="fake">設計稿：欄位已填入示意資料，無法輸入，請直接按按鈕。</p>';
+const m=$('#main');
+const login=()=>{document.title='登入｜AI雲平台';m.innerHTML=`<div class="card"><h1>登入</h1><p class="mut">${ok&&next.includes('do=')?'登入後會回到剛才的產品頁，繼續未完成的步驟。':'企業會員用電子信箱登入。'}</p>${fake}<form>${fld('電子信箱',ME.mail)}${fld('密碼','示意示意示意','password')}<div class="cap">${fld('圖形驗證碼','8 K 3 P')}<div role="img" aria-label="驗證碼圖片示意">8K3P</div></div><button class="btn p go">登入</button><div class="alt sm"><a href="#" data-x="示意：寄送重設密碼信">忘記密碼</a><a href="#" data-x="資服業者登入不在本次設計範圍">資服業者用工商憑證登入</a></div></form></div><div class="sw"><span>還沒有帳號？</span><button class="btn" id="rg">註冊企業會員</button></div>`;
+ $('form').onsubmit=e=>{e.preventDefault();go()};$('#rg').onclick=()=>{reg();scrollTo(0,0)}};
+const reg=()=>{document.title='註冊企業會員｜AI雲平台';m.innerHTML=`<div class="card"><h1>註冊企業會員</h1><p class="mut">適用公司行號、法人組織、公協會與大專院校。</p>${fake}<form>${fld('電子信箱',ME.mail)}${fld('密碼','示意示意示意','password','至少 12 碼，包含英文大小寫與數字')}${fld('統一編號','00000000','text','系統會帶入公司登記資料')}${dl([['公司名稱',ME.full],['登記地址',ME.addr]])}<div class="two2">${fld('所屬產業',ME.ind)}${fld('公司人數',ME.size)}</div><button class="btn p go">寄出驗證信</button></form></div><div class="sw"><span>已經有帳號？</span><button class="btn" id="lg">登入</button></div>`;
+ $('form').onsubmit=e=>{e.preventDefault();sent()};$('#lg').onclick=login};
+const sent=()=>{scrollTo(0,0);m.innerHTML=`<div class="card"><h1>請到信箱完成驗證</h1><p>驗證信已寄到 ${ME.mail}。點選信中的連結後，帳號就會啟用。</p><div style="display:grid;gap:10px;margin-top:26px"><button class="btn p go" id="ok">示意：已點選驗證連結</button><button class="btn" data-x="示意：已重新寄出驗證信">重新寄送</button></div></div>`;$('#ok').onclick=go};
+U.get('mode')=='register'?reg():login();
+}</script></body></html>

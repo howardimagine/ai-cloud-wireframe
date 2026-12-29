@@ -1,5 +1,5 @@
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
-const F={home:'index.html',market:'market.html',product:'product.html'};
+const F={home:'index.html',market:'market.html',product:'product.html',login:'login.html',member:'member.html'};
 const money=n=>'NT$'+n.toLocaleString('zh-TW');
 const sizeText=a=>a.length==6?'不限規模':a[0]==0?SIZES[a.at(-1)].split('–').at(-1).replace('人','')+' 人以下':a.at(-1)==5?SIZES[a[0]].split('–')[0]+' 人以上':SIZES[a[0]].split('–')[0]+'–'+SIZES[a.at(-1)].split('–').at(-1).replace('人',' 人');
 const trialText=t=>t.t=='free'?'免費試用 '+t.when:t.t=='book'?'可預約體驗':'未提供試用';
@@ -29,11 +29,16 @@ const drop=(t,k,g)=>`<div class="has"><button type="button" aria-expanded="false
 document.body.insertAdjacentHTML('afterbegin',`<a class="skip" href="#main">跳到主要內容</a><div class="demo">設計溝通稿，非正式網站。產品、廠商、檢測數值與政策資源均為示意</div><header><div class="w"><a class="logo" href="${F.home}">AI雲平台</a><nav class="main" id="nav" aria-label="主選單">
 ${drop('AI市集','market',[['找產品',[['全部產品',F.market],['可免費試用',m('trial=free')],['有上架檢測報告',m('test=1')],['AI 方案推薦']]],['依營運功能',CATS.map(c=>[c,m('cat='+c)])],['政府計畫實證',[['智慧雨林計畫',m('plan=智慧雨林計畫')],['中企署 SME AI',m('plan=中企署 SME AI')],['產發署 AI 工具庫',m('plan=產發署 AI 工具庫')]]]])}
 <div><a ${X}>數位診斷</a></div>${drop('產業沙盒','',[['模型訓練沙盒',[['沙盒介紹'],['我的專案'],['成果輸出申請']]]])}${drop('元件庫','',[['資料集',[['瀏覽資料集'],['註冊資料集']]]])}<div><a ${X}>政策資源</a></div></nav>
-<div class="acct"><a class="hide" ${X}>我要上架</a><a ${X}>登入／註冊</a></div><button class="btn burger" type="button" aria-expanded="false" aria-controls="nav">選單</button></div></header>`);
+<div class="acct" id="acct"></div><button class="btn burger" type="button" aria-expanded="false" aria-controls="nav">選單</button></div></header>`);
 document.body.insertAdjacentHTML('beforeend',`<footer><div class="w"><b>AI雲平台｜數位發展部數位產業署</b><nav aria-label="頁尾">${['關於平台','上架須知','上架檢測說明','常見問題','網站導覽','隱私權政策','資訊安全政策','無障礙聲明'].map(t=>`<a ${X}>${t}</a>`).join('')}</nav><p class="mut">產品資訊由供應商提供並經遴選審查，交易與服務由供應商負責。</p></div></footer><dialog id="dlg" aria-labelledby="dt"></dialog>`);
-$$('.has>button').forEach(b=>b.onclick=()=>{const o=!b.parentNode.classList.contains('open');$$('.has').forEach(h=>{h.classList.remove('open');$('button',h).ariaExpanded='false'});b.parentNode.classList.toggle('open',o);b.ariaExpanded=o});
+header();
+document.addEventListener('click',e=>{const b=e.target.closest('.has>button');if(!b)return;{const o=!b.parentNode.classList.contains('open');$$('.has').forEach(h=>{h.classList.remove('open');$('button',h).ariaExpanded='false'});b.parentNode.classList.toggle('open',o);b.ariaExpanded=o}});
 $('.burger').onclick=e=>e.currentTarget.ariaExpanded=$('#nav').classList.toggle('show');
 document.addEventListener('keydown',e=>{if(e.key=='Escape')$$('.has.open').forEach(h=>{h.classList.remove('open');$('button',h).ariaExpanded='false'})});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-x]');if(a){e.preventDefault();toast(a.dataset.x||'此頁不在本次設計範圍')}if(!e.target.closest('.has'))$$('.has.open').forEach(h=>h.classList.remove('open'))});}
 let tt;function toast(s){$('.toast')?.remove();($('dialog[open]')||document.body).insertAdjacentHTML('beforeend','<div class="toast" role="status"></div>');$('.toast').textContent=s;clearTimeout(tt);tt=setTimeout(()=>$('.toast')?.remove(),2600)}
-function loginDialog(title,why){const d=$('#dlg');d.innerHTML=`<h2 id="dt">${title}</h2><p>${why}</p><div class="row"><button class="btn p" data-x="登入頁不在本次設計範圍">登入</button><button class="btn" data-x="註冊頁不在本次設計範圍">以電子信箱註冊企業會員</button><button class="btn" onclick="$('#dlg').close()">先不用</button></div>`;d.showModal()}
+function esc(s){return s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';')}
+/* 頁首右側：未登入、已登入兩種狀態 */
+function header(){const m=F.member,n=ST.in?ST.un.length:0;$('#acct').innerHTML=ST.in?`<a class="hide" href="${m}#msg">訊息${n?`<span class="dot" aria-label="${n} 則未讀">${n}</span>`:''}</a><div class="has"><button type="button" aria-expanded="false">${ME.co}</button><div class="drop"><div>${[['會員專區','home'],['試用與採用','use'],['訊息'+(n?`（${n} 則未讀）`:''),'msg'],['公司資料','co']].map(([t,h])=>`<a href="${m}#${h}">${t}</a>`).join('')}<a href="${F.home}" data-out>登出</a></div></div></div>`:`<a class="hide" href="#" data-x>我要上架</a><a href="${F.login}">登入／註冊</a>`}
+document.addEventListener('click',e=>{if(e.target.closest('[data-out]')){e.preventDefault();signOut();location.href=F.home}});
+function loginDialog(title,why,next=location.pathname.split('/').pop()+location.search){const u=F.login+'?next='+encodeURIComponent(decodeURIComponent(next)),d=$('#dlg');d.innerHTML=`<h2 id="dt">${title}</h2><p>${why}</p><div class="row"><a class="btn p" href="${u}">登入</a><a class="btn" href="${u}&mode=register">註冊企業會員</a><button class="btn" onclick="$('#dlg').close()">先不用</button></div>`;d.showModal()}
