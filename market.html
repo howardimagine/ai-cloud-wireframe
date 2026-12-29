@@ -42,7 +42,7 @@ const pairs=o=>Array.isArray(o)?o.map(x=>[x,x]):Object.entries(o);
 const U=new URLSearchParams(location.search),S={};G.forEach(([k])=>S[k]=new Set(U.getAll(k)));
 let q=U.get('q')||'';$('#q').value=q;
 const has=(p,g,set)=>{const v=g[3](p);return !set.size||v.includes('*')||[...set].some(x=>v.includes(x))};
-const text=p=>[p.name,p.tag,p.sup,p.scen,p.solve,...p.feats,...p.cats,...p.inds].join(' ');
+const text=p=>[p.name,p.tag,p.sup,...Object.values(p.rt).map(x=>x.replace(/<[^>]+>/g,' ')),...p.cats,...p.inds].join(' ');
 const hit=(p,skip)=>q.trim().split(/\s+/).every(w=>text(p).toLowerCase().includes(w.toLowerCase()))&&G.every(g=>g[0]==skip||has(p,g,S[g[0]]));
 $('#fs').innerHTML=G.map(([k,t,o])=>`<fieldset><legend>${t}</legend>${pairs(o).map(([v,l],i)=>`<label><input type="checkbox" id="${k}${i}" data-k="${k}" value="${v}">${l}<span></span></label>`).join('')}</fieldset>`).join('');
 function draw(){
@@ -53,7 +53,7 @@ function draw(){
  if(q)add('「'+q+'」',()=>{q=$('#q').value=''});
  G.forEach(([k,,o])=>S[k].forEach(v=>add((pairs(o).find(x=>x[0]==v)||[0,v])[1],()=>S[k].delete(v))));
  if(C.children.length>1)add('清除全部',()=>{q=$('#q').value='';G.forEach(g=>S[g[0]].clear())},'clr');
- $('#list').innerHTML=L.map(p=>`<article class="it">${art(p.art)}<div><h2><a href="${url(p)}">${p.name}</a></h2><p class="tl">${p.tag}</p><div class="tags">${p.plans.map(t=>`<span class="tag plan">${t}</span>`).join('')}${p.cats.map(t=>`<span class="tag">${t}</span>`).join('')}</div><dl><dt>供應商</dt><dd>${p.sup}（${p.role}）</dd><dt>適用行業</dt><dd>${p.inds.join('、')}</dd><dt>公司人數</dt><dd>${sizeText(p.sizes)}</dd><dt>部署方式</dt><dd>${p.deploy.join('、')}</dd></dl></div><div class="pz"><p><strong>${money(p.price.n)}</strong>${p.price.mode}，${p.price.unit}</p><p class="${p.trial.t=='none'?'mut':'y'}">${(trialState(p.id)||[trialText(p.trial)])[0]}</p>${p.test?'<p>有上架檢測報告</p>':''}<p class="mut">評價 ${p.rate.toFixed(1)}（${p.rn} 則）</p></div></article>`).join('')||'<div class="none"><h2>沒有符合的產品</h2><p>可以移除部分條件，或換個說法搜尋。</p></div>';
+ $('#list').innerHTML=L.map(p=>`<article class="it"><div data-src="n">${art(p.art)}</div><div><h2><a href="${url(p)}">${p.name}</a></h2><p class="tl"><span data-src="n">${p.tag}</span></p><div class="tags" data-src="f">${p.plans.map(t=>`<span class="tag plan">${t}</span>`).join('')}${p.cats.map(t=>`<span class="tag">${t}</span>`).join('')}</div><dl data-src="f"><dt>供應商</dt><dd>${p.sup}（${p.role}）</dd><dt>適用行業</dt><dd>${p.inds.join('、')}</dd><dt>公司人數</dt><dd>${sizeText(p.sizes)}</dd><dt>部署方式</dt><dd>${p.deploy.join('、')}</dd></dl></div><div class="pz"><p data-src="f"><strong>${money(p.price.n)}</strong>${p.price.mode}，${p.price.unit}</p><p data-src="${trialState(p.id)?'p':'f'}" class="${p.trial.t=='none'?'mut':'y'}">${(trialState(p.id)||[trialText(p.trial)])[0]}</p>${p.test?'<p data-src="p">有上架檢測報告</p>':''}<p data-src="p" class="mut">評價 ${p.rate.toFixed(1)}（${p.rn} 則）</p></div></article>`).join('')||'<div class="none"><h2>沒有符合的產品</h2><p>可以移除部分條件，或換個說法搜尋。</p></div>';
  const u=new URLSearchParams();if(q)u.set('q',q);G.forEach(([k])=>S[k].forEach(v=>u.append(k,v)));try{history.replaceState(0,'',location.pathname+(u+''?'?'+u:''))}catch{}
 }
 $('#fs').onchange=e=>{const i=e.target;S[i.dataset.k][i.checked?'add':'delete'](i.value);draw()};

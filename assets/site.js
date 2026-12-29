@@ -2,7 +2,7 @@ const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelecto
 const F={home:'index.html',market:'market.html',product:'product.html',login:'login.html',member:'member.html'};
 const money=n=>'NT$'+n.toLocaleString('zh-TW');
 const sizeText=a=>a.length==6?'不限規模':a[0]==0?SIZES[a.at(-1)].split('–').at(-1).replace('人','')+' 人以下':a.at(-1)==5?SIZES[a[0]].split('–')[0]+' 人以上':SIZES[a[0]].split('–')[0]+'–'+SIZES[a.at(-1)].split('–').at(-1).replace('人',' 人');
-const trialText=t=>t.t=='free'?'免費試用 '+t.when:t.t=='book'?'可預約體驗':'未提供試用';
+const trialText=t=>t.t=='free'?'可免費試用':t.t=='book'?'可預約體驗':'未提供試用';
 const LV={'後標':1,'均標':2,'前標':3};
 const levels=items=>`<dl class="lv">${items.map(([n,v])=>`<div><dt>${n}</dt><dd>${v}</dd>${LV[v]||v[0]=='答'?`<i aria-hidden="true">${[1,2,3].map(k=>`<s${k<=LV[v]?' class="on"':''}></s>`).join('')}</i>`:''}</div>`).join('')}</dl>`;
 /* 產品畫面示意圖 */
@@ -36,6 +36,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('.has>button');if
 $('.burger').onclick=e=>e.currentTarget.ariaExpanded=$('#nav').classList.toggle('show');
 document.addEventListener('keydown',e=>{if(e.key=='Escape')$$('.has.open').forEach(h=>{h.classList.remove('open');$('button',h).ariaExpanded='false'})});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-x]');if(a){e.preventDefault();toast(a.dataset.x||'此頁不在本次設計範圍')}if(!e.target.closest('.has'))$$('.has.open').forEach(h=>h.classList.remove('open'))});}
+/* 標示資料來源：溝通用，區分哪些資訊可以排版、哪些只能原樣顯示 */
+if($('[data-src]')||document.body.dataset.p=='market'){
+document.body.insertAdjacentHTML('beforeend',`<div class="srcbar"><button class="btn" type="button" id="srcb" aria-pressed="false">標示資料來源</button><ul>${[['f','固定欄位：可排版、篩選、比較'],['v','供應商富文字：原樣顯示'],['p','平台產生'],['n','申請表沒有這個欄位']].map(([k,t])=>`<li><i data-k="${k}"></i>${t}</li>`).join('')}</ul></div>`);
+const set=o=>{document.body.classList.toggle('src',o);$('#srcb').ariaPressed=o;$('#srcb').textContent=o?'關閉標示':'標示資料來源'};
+$('#srcb').onclick=()=>set(!document.body.classList.contains('src'));if(new URLSearchParams(location.search).get('src')=='1')set(true)}
 let tt;function toast(s){$('.toast')?.remove();($('dialog[open]')||document.body).insertAdjacentHTML('beforeend','<div class="toast" role="status"></div>');$('.toast').textContent=s;clearTimeout(tt);tt=setTimeout(()=>$('.toast')?.remove(),2600)}
 function esc(s){return s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';')}
 /* 頁首右側：未登入、已登入兩種狀態 */

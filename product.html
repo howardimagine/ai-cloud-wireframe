@@ -14,10 +14,8 @@ body{background:var(--soft)}
 .tabs button{flex:1 1 auto;min-height:46px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--mut);font:inherit;white-space:nowrap;cursor:pointer}.tabs button:hover{background:var(--soft);color:var(--ink)}.tabs button[aria-selected=true]{background:var(--dark);color:#fff;font-weight:700}
 .panel>:first-child{margin-top:0}.panel>*{scroll-margin-top:14px;outline:0}
 .sec{background:#fff;border-radius:var(--r);padding:34px 36px;margin-top:16px}.sec h2{font-size:26px;margin-bottom:16px}.sec p{max-width:44em}.sec h3{margin:24px 0 6px}
-.fe{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.fe li{padding:11px 0;border-bottom:1px solid var(--line)}
+.txt h2{font-size:22px;margin:34px 0 8px}.txt h2:first-child{margin-top:0}
 .kv div{display:grid;grid-template-columns:140px 1fr;padding:13px 0;border-bottom:1px solid var(--line)}.kv dt{color:var(--mut)}.kv div:first-child{padding-top:0}.kv div:last-child{border-bottom:0;padding-bottom:0}
-.case{background:var(--dark);color:#fff;border-radius:var(--r);padding:40px 36px;margin-top:16px}.case h2{font-size:26px;margin-bottom:6px}.case p{color:#DEDEDE}
-.nums{display:flex;flex-wrap:wrap;gap:24px 56px;margin:28px 0}.nums strong{display:block;font-size:56px;line-height:1.1;letter-spacing:-2px}.nums small{font-size:17px;letter-spacing:0;font-weight:700;margin-left:4px}
 .test .t{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:30px}.test .t p{flex:1 1 220px}
 .sec .note{max-width:none}.note{background:var(--soft);border-radius:12px;padding:16px 20px;margin-top:28px;font-size:15px}.warn{background:var(--tint);margin:0 0 28px}
 .box{background:#fff;border-radius:var(--r);padding:28px;position:sticky;top:16px}
@@ -31,41 +29,41 @@ body{background:var(--soft)}
 #trial .btn{margin-top:28px!important}
 .sim{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}.sim a{text-decoration:none;background:#fff;border-radius:var(--r);overflow:hidden;padding-bottom:22px}.sim svg{margin-bottom:18px}.sim a>:not(svg){margin-inline:22px}.sim b{font-size:20px;display:block}.sim a:hover b{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1000px){.lay{display:flex;flex-direction:column;align-items:stretch;gap:16px}.box{position:static;order:-1}}
-@media(max-width:560px){.fe,.sim{grid-template-columns:1fr}.kv div{grid-template-columns:104px 1fr}.sec,.case{padding:26px 20px}.box{padding:24px 20px}.box h1{font-size:32px}.nums strong{font-size:44px}.shot{padding:12px}.tabs button{padding:0 4px;font-size:14px}.th button{width:31%}}
+@media(max-width:560px){.sim{grid-template-columns:1fr}.kv div{grid-template-columns:104px 1fr}.sec{padding:26px 20px}.box{padding:24px 20px}.box h1{font-size:32px}.shot{padding:12px}.tabs button{padding:0 4px;font-size:14px}.th button{width:31%}}
 </style></head><body data-p="market"><main id="main" class="w"></main>
 <script src="assets/data.js"></script><script src="assets/member.js"></script><script src="assets/site.js"></script><script>{
 const p=P.find(x=>x.id==new URLSearchParams(location.search).get('id'))||P[0],t=p.test,tr=p.trial,pr=p.price;
 document.title=p.name+'｜AI市集';
-const kv=a=>`<dl class="kv">${a.filter(x=>x&&x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
-const groups=[['產品介紹',['intro','case']],['計價方式',['price','trial']],['服務資訊',['test','model','sup','sla']]];
+const kv=(a,s='f')=>`<dl class="kv" data-src="${s}">${a.filter(x=>x&&x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const rt=k=>`<div class="rt" data-src="v">${p.rt[k]}</div>`;
+const groups=[['產品介紹',['intro']],['計價方式',['price','trial']],['服務資訊',['test','model','sup','sla']]];
 const sim=P.filter(x=>x!=p).sort((a,b)=>(b.cats.some(c=>p.cats.includes(c))-a.cats.some(c=>p.cats.includes(c)))||b.hot-a.hot).slice(0,3);
 $('#main').innerHTML=`<div class="crumb"><a href="${F.home}">首頁</a>　/　<a href="${F.market}">AI市集</a>　/　<a href="${F.market}?cat=${p.cats[0]}">${p.cats[0]}</a>　/　${p.name}</div>
 <div class="lay"><div>
-<div class="shot"><div id="view"></div><div class="th" id="th"></div></div>
+<div class="shot"><div id="view" data-src="n"></div><div class="th" id="th"></div></div>
 <div class="tabs"><div role="tablist" aria-label="產品資訊">${groups.map(([n],i)=>`<button type="button" role="tab" id="tab${i}" aria-controls="panel${i}">${n}</button>`).join('')}</div></div>
 <div class="panel" role="tabpanel" id="panel0" aria-labelledby="tab0">
-<section class="sec" id="intro"><h2>產品介紹</h2><p>${p.scen}</p><h3>解決的問題</h3><p>${p.solve}</p><h3>主要功能</h3><ul class="fe">${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul></section>
-<section class="case" id="case"><h2>應用案例</h2><p>${p.case.who}</p><div class="nums">${p.case.nums.map(([l,n,u,d])=>`<div>${l}<strong>${n}<small>${u}${d?' '+d:''}</small></strong></div>`).join('')}</div><p>${p.case.txt}</p><p class="sm" style="margin-top:12px">成效由供應商提供。</p></section>
+<section class="sec txt" id="intro">${[['應用情境','scen'],['主要功能與規格','spec'],['解決的問題','solve'],['成功案例與效益','cases']].map(([h,k])=>`<h2>${h}</h2>${rt(k)}`).join('')}<p class="sm mut" style="margin-top:28px">以上內容由供應商提供。</p></section>
 </div>
 <div class="panel" role="tabpanel" id="panel1" aria-labelledby="tab1">
-<section class="sec" id="price"><h2>價格</h2>${kv([['產品價格',`<b>${money(pr.n)}</b>（含稅），${pr.unit}`],['計價方式',pr.mode],...pr.fees.map(([a,b,c])=>[a,`${b}<span class="mut">　${c}</span>`]),!pr.fees.length&&['額外費用','無'],['搭配硬體',pr.hw||'無']])}</section>
-${tr.t!='none'?`<section class="sec" id="trial"><h2>${tr.t=='free'?'免費試用':'預約體驗'}</h2>${kv([[tr.t=='free'?'試用期間':'體驗方式',tr.when],['使用限制',tr.lim],['資料處理',tr.data],['費用','免費']])}<button class="btn p" data-go style="margin-top:18px"></button></section>`:''}
+<section class="sec" id="price"><h2>價格</h2>${kv([['產品價格',`<b>${money(pr.n)}</b>（含稅），${pr.unit}`],['計價方式',pr.mode],['額外費用',pr.extra?'有，內容見價格說明':'無']])}<h3>價格說明</h3>${rt('price')}</section>
+${tr.t!='none'?`<section class="sec" id="trial"><h2>${tr.t=='free'?'免費試用':'預約體驗'}</h2>${tr.t=='free'?`<h3>期間與功能限制</h3>${rt('trial')}<h3>申請方式</h3>`:''}${rt('how')}<button class="btn p" data-go style="margin-top:18px"></button></section>`:''}
 </div>
 <div class="panel" role="tabpanel" id="panel2" aria-labelledby="tab2">
-<section class="sec" id="test"><h2>上架檢測結果</h2>${t?`<div class="test"><div class="t"><p><b>${p.name} ${t.ver}</b><br><span class="mut sm">${t.date} 檢測${t.task?'，'+t.task:''}</span></p><button class="btn p" data-x="示意：此處下載檢測報告 PDF">下載檢測報告（PDF）</button></div>
+<section class="sec" id="test"><h2>上架檢測結果</h2>${t?`<div class="test" data-src="p"><div class="t"><p><b>${p.name} ${t.ver}</b><br><span class="mut sm">${t.date} 檢測${t.task?'，'+t.task:''}</span></p><button class="btn p" data-x="示意：此處下載檢測報告 PDF">下載檢測報告（PDF）</button></div>
 ${t.ver!=p.ver?`<div class="note warn">目前產品為 ${p.ver}，以下是 ${t.ver} 的檢測結果。</div>`:''}${levels(t.items)}
 <p class="mut" style="margin-top:26px">詳見檢測報告。</p></div>`:`<p>本年度的上架檢測對象是「大型語言模型對話型」與「影像辨識」產品。${p.name}屬於「${p.kind.replace('・','，')}」，不在檢測範圍，因此沒有檢測報告。</p>`}</section>
 <section class="sec" id="model"><h2>AI 模型</h2>${kv([['AI 類型',p.kind],['使用模型',p.base],['模型開發者',p.dev],['產品版本',`${p.ver}（${p.rel} 發布）`],['部署方式',p.deploy.join('、')],['混合部署',p.hybrid?'支援':'不支援']])}</section>
-<section class="sec" id="sup"><h2>供應商</h2><p>${p.about}</p><div style="margin-top:16px">${kv([['公司名稱',p.sup+'股份有限公司'],['統一編號','00000000（示意）'],['所在縣市',p.city],['設立日期',p.since],['產品來源',p.role],p.maker&&['原廠',p.maker]])}</div></section>
+<section class="sec" id="sup"><h2>供應商</h2><div class="rt" data-src="v"><p>${p.about}</p></div><div style="margin-top:16px">${kv([['公司名稱',p.sup+'股份有限公司'],['統一編號','00000000（示意）'],['所在縣市',p.city],['設立日期',p.since],['產品來源',p.role],p.maker&&['原廠',p.maker]])}</div></section>
 ${p.sla?`<section class="sec" id="sla"><h2>服務水準</h2>${kv(p.sla)}</section>`:''}
 </div>
 </div>
-<aside class="box"><div class="tags">${p.plans.map(x=>`<a class="tag plan" href="${F.market}?plan=${x}">${x}</a>`).join('')}${p.cats.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
-<h1>${p.name}</h1><p class="tl">${p.tag}</p><p class="sm">${p.sup}（${p.role}）　<a href="#sup">供應商資訊</a></p>
-<div class="pr"><strong>${money(pr.n)}</strong>${pr.mode}，${pr.unit}，含稅<br><a class="sm" href="#price">${[pr.fees.length&&'額外費用',pr.hw&&'硬體需求'].filter(Boolean).join('與').replace(/^(?=.)/,'另有')||'無額外費用'}</a></div>
-<div class="mine" id="mine" hidden></div><div class="cta"><button class="btn p" data-go></button>${tr.t!='none'?'<button class="btn" data-msg>私訊供應商</button>':''}<button class="btn" data-out-site ${tr.t=='none'?'style="grid-column:1/-1"':''}>前往產品網站</button></div>
+<aside class="box"><div class="tags" data-src="f">${p.plans.map(x=>`<a class="tag plan" href="${F.market}?plan=${x}">${x}</a>`).join('')}${p.cats.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+<h1>${p.name}</h1><p class="tl"><span data-src="n">${p.tag}</span></p><p class="sm">${p.sup}（${p.role}）　<a href="#sup">供應商資訊</a></p>
+<div class="pr" data-src="f"><strong>${money(pr.n)}</strong>${pr.mode}，${pr.unit}，含稅<br><a class="sm" href="#price">${pr.extra?'另有額外費用':'無額外費用'}</a></div>
+<div class="mine" data-src="p" id="mine" hidden></div><div class="cta"><button class="btn p" data-go></button>${tr.t!='none'?'<button class="btn" data-msg>私訊供應商</button>':''}<button class="btn" data-out-site ${tr.t=='none'?'style="grid-column:1/-1"':''}>前往產品網站</button></div>
 ${kv([['適用行業',p.inds.join('、')],['公司人數',sizeText(p.sizes)],['部署方式',p.deploy.join('、')],['上架檢測',t?'<a href="#test">看結果與報告</a>':'不在檢測範圍'],['資安檢測',`${p.sec}（${p.secd}）`],['公司認證',p.iso.map(([a,b])=>`${a}，有效至 ${b}`).join('<br>')]])}
-<div class="pol"><b>可搭配的政策資源</b><a href="#" data-x>中小企業數位轉型補助，受理至 116/02/26</a></div></aside></div>
+<div class="pol" data-src="p"><b>可搭配的政策資源</b><a href="#" data-x>中小企業數位轉型補助，受理至 116/02/26</a></div></aside></div>
 <section style="padding-top:52px"><h2>其他相關產品</h2><div class="sim">${sim.map(x=>`<a href="?id=${x.id}">${art(x.art)}<b>${x.name}</b><p class="mut">${x.tag}</p></a>`).join('')}</div></section>`;
 const show=i=>{$('#view').innerHTML=i==2?'<div class="vid"><b>操作說明影片</b><span>1–5 分鐘，嵌入供應商提供的連結</span></div>':art(i?'report':p.art,p.name+(i?'報表畫面':'主要畫面'));$$('#th button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i))};
 $('#th').innerHTML=[p.art,'report',p.art].map((k,i)=>`<button type="button" aria-label="${['主要畫面','報表畫面','操作影片'][i]}">${art(k)}${i==2?'<em>影片</em>':''}</button>`).join('');
