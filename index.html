@@ -1,40 +1,39 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>AI雲平台首頁</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=845b685f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=0b492955">
 <style>
-.hero{background:var(--soft);overflow:hidden;text-align:center}
-.hero .w{padding-top:64px}
-.hero h1{font-size:40px;line-height:1.2;letter-spacing:-.01em}
-.hero p{font-size:20px;line-height:1.6;max-width:34em;margin:16px auto 32px;text-wrap:balance}
-.hero .find{max-width:640px;margin-inline:auto}
-.hot{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-top:16px;font-size:16px}.hot a{text-underline-offset:3px}
-.pic{display:grid;grid-template-columns:1fr 1.9fr 1fr;gap:16px;align-items:end;padding:48px 0 64px}
-.pic a{display:block;border-radius:var(--r);overflow:hidden;box-shadow:0 10px 32px #0000001a}
+.hero{background:var(--ink);color:#fff;overflow:hidden}
+.hero .w{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center;padding-block:64px}
+.hero h1{font-size:56px;line-height:1.2;letter-spacing:-.01em}
+.hero p{font-size:20px;line-height:1.6;margin:16px 0 32px;color:#DEDEDE}
+.hot{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:16px}.hot a{text-underline-offset:3px}
+.pic{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pic a{display:block;border-radius:var(--r);overflow:hidden}.pic a:nth-child(2){grid-column:1/-1;order:-1}
 section{padding-top:64px}.hd{display:flex;align-items:baseline;gap:16px;margin-bottom:24px}.hd a{margin-left:auto;flex:none}
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.cats a{text-decoration:none;padding:24px;background:var(--soft);border-radius:var(--r)}
-.cats b{font-size:20px;letter-spacing:-.01em;display:block;margin-bottom:4px}.cats a:hover b{text-decoration:underline;text-underline-offset:4px}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;border-top:2px solid var(--ink)}
+.cats a{display:grid;align-content:start;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;text-decoration:none;padding:24px 0;border-bottom:1px solid var(--line)}
+.cats b{font-size:24px;font-weight:900;line-height:1.35}.cats em{font-style:normal;font-size:16px;font-variant-numeric:tabular-nums}.cats .mut{grid-column:1/-1}.cats a:hover b{text-decoration:underline;text-underline-offset:4px}
 /* 滿版淺灰底，與下方深色區塊相接 */
 section:nth-of-type(2){margin-top:64px;padding-bottom:64px;background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-path:inset(0 -100vmax)}
 .new{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .new a{text-decoration:none;background:#fff;border-radius:var(--r);overflow:hidden;padding-bottom:24px}.new a{align-content:start}.new svg{margin-bottom:16px}
-.new a>:not(svg){margin-inline:16px}.new b{font-size:20px;display:block}.new p{line-height:1.5}.new .pr{font-weight:700;margin-top:12px}.new a:hover b{text-decoration:underline;text-underline-offset:4px}
+.new a>:not(svg){margin-inline:16px}.new b{font-size:20px;display:block}.new p{line-height:1.5}.new .pr{font-size:20px;font-weight:900;margin-top:12px}.new .pr span{font-weight:400}.new a:hover b{text-decoration:underline;text-underline-offset:4px}
 .dark{background:var(--dark);color:#fff;padding:64px 0}
-.dark .w{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}.dark h2{font-size:32px}
+.dark .w{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}.dark h2{font-size:36px}
 .dark p{margin:16px 0;color:#DEDEDE;max-width:32em}.dark .more{color:#fff}
 .rep{background:#fff;color:var(--ink);border-radius:var(--r);padding:32px}
 .rep .t{display:flex;justify-content:space-between;gap:12px;margin-bottom:24px;font-size:16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .li a{display:flex;gap:16px;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}.li a:last-child{border:0}.li span{flex:none;color:var(--mut);font-size:16px}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:24px 0 32px}
-.steps li{background:var(--soft);border-radius:var(--r);padding:24px;font-size:16px;line-height:1.55}.steps b{display:block;font-size:20px;margin-bottom:4px}
-.back{padding-top:64px}.back ul{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.back li a{display:block;height:100%;text-decoration:none;border:1px solid #BDBDBD;border-radius:var(--r);padding:24px 24px}.back li a:hover b{text-decoration:underline;text-underline-offset:4px}.back b{display:block;font-size:20px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:32px;margin:24px 0 32px;border-top:2px solid var(--ink);counter-reset:s}
+.steps li{counter-increment:s;padding-top:16px;line-height:1.6}.steps li::before{content:counter(s);display:block;font-size:36px;font-weight:900;line-height:1.35}.steps b{display:block;font-size:20px;margin-bottom:4px}
+.back{padding-top:64px}.back ul{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.back li a{display:block;height:100%;text-decoration:none;border:1px solid var(--ink);border-radius:var(--r);padding:24px 24px}.back li a:hover b{text-decoration:underline;text-underline-offset:4px}.back b{display:block;font-size:20px}
 @media(max-width:900px){.back ul{grid-template-columns:1fr;gap:12px}}
 .act{display:flex;flex-wrap:wrap;gap:12px}
-@media(max-width:900px){.hero .w{padding-top:48px}.hero h1{font-size:40px}.hero p{font-size:20px}.pic{gap:12px;padding:48px 0 48px}.dark .w,.two{grid-template-columns:1fr;gap:32px}.two{gap:48px}.new,.cats{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
-@media(max-width:520px){.hero h1{font-size:32px;letter-spacing:-.01em}.hero p{font-size:16px}.pic{grid-template-columns:1fr 1fr;gap:12px;padding:32px 0 48px}.pic a{border-radius:var(--rc)}.pic a:nth-child(2){grid-column:1/-1;order:-1}section{padding-top:64px}section:nth-of-type(2){margin-top:64px;padding-bottom:64px}.cats{gap:12px}.cats a{padding:16px 16px}.cats b{font-size:20px}.new{grid-template-columns:1fr}.dark{padding:64px 0}.dark h2{font-size:32px}.rep{padding:24px 16px}.li a{flex-direction:column;gap:0}}
+@media(max-width:900px){.hero .w{grid-template-columns:1fr;gap:32px;padding-block:48px}.dark .w,.two{grid-template-columns:1fr;gap:32px}.two{gap:48px}.new,.cats{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr;gap:0}.steps li{position:relative;padding:16px 0 16px 48px;border-bottom:1px solid var(--line)}.steps li::before{position:absolute;left:0;top:8px}}
+@media(max-width:520px){.hero h1{font-size:36px;letter-spacing:-.01em}.hero p{font-size:16px}section{padding-top:64px}section:nth-of-type(2){margin-top:64px;padding-bottom:64px}.cats{gap:0 16px}.cats a{padding:16px 0}.cats b{font-size:20px}.new{grid-template-columns:1fr}.dark{padding:64px 0}.dark h2{font-size:36px}.rep{padding:24px 16px}.li a{flex-direction:column;gap:0}}
 </style></head><body data-p="home">
 <main id="main">
 <div class="hero"><div class="w"><div>
@@ -66,7 +65,7 @@ section:nth-of-type(2){margin-top:64px;padding-bottom:64px;background:var(--soft
 const by=id=>P.find(p=>p.id==id),url=p=>F.product+'?id='+p.id;
 $('#pic').innerHTML=['gongan','xiangjia','danju'].map(by).map(p=>`<a href="${url(p)}">${art(p.art,p.name+'產品畫面')}</a>`).join('');
 const say=['備料、品檢、工地安全','客服回覆、定價、顧客經營','排班、招募、教育訓練','文件查詢、專利與實驗紀錄','發票、請款、月底結帳','會議紀錄、公文與表單'];
-$('#cats').innerHTML=CATS.map((c,i)=>`<a href="${F.market}?cat=${c}"><b>${c}</b><span class="mut">${say[i]}</span></a>`).join('');
+$('#cats').innerHTML=CATS.map((c,i)=>`<a href="${F.market}?cat=${c}"><b>${c}</b><em>${P.filter(p=>p.cats.includes(c)).length} 項</em><span class="mut">${say[i]}</span></a>`).join('');
 $('#new').innerHTML=[...P].sort((a,b)=>b.upd.localeCompare(a.upd)).slice(0,4).map(p=>`<a href="${url(p)}">${art(p.art)}<b>${p.name}</b><p class="mut">${p.tag}</p><p class="pr">${money(p.price.n)}<span class="mut sm">　${p.price.mode}</span></p><p class="sm">${trialText(p.trial)}</p></a>`).join('');
 if(ST.in){const m=F.member,L=[];if(ST.un.length)L.push([m+'#msg',`${ST.un.length} 則未讀訊息`,`${by(ST.un[0]).sup}已回覆`]);
 for(const [id,t] of Object.entries(ST.tr))if(t.s=='on'||t.s=='wait'){const s=trialState(id);L.push([m+'#use',by(id).name+s[0],s[1]])}

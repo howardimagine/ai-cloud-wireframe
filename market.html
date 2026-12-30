@@ -1,29 +1,29 @@
 <!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>AI市集產品列表</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=845b685f">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=0b492955">
 <style>
 body{background:var(--soft)}
-.top{padding:48px 0 32px}.top h1{font-size:40px;letter-spacing:-.01em;margin-bottom:16px}.top .find{max-width:640px}
+.top{padding:48px 0;margin-bottom:32px}.top h1{font-size:56px;letter-spacing:-.01em;margin-bottom:16px}.top .find{max-width:640px}
 .lay{display:grid;grid-template-columns:232px 1fr;gap:32px;align-items:start}
 .flt fieldset{border:0;margin:0;padding:0 0 24px}.flt legend{float:left;width:100%;font-weight:700;margin-bottom:4px}
 .flt label{display:flex;gap:8px;align-items:center;padding:4px 0;clear:both;font-size:14px;cursor:pointer;line-height:1.45}.flt label span{margin-left:auto;color:var(--mut);font-size:14px}
 .flt input{width:18px;height:18px;margin:0;accent-color:var(--od);flex:none}.flt summary{font-weight:700;cursor:pointer;padding:8px 0 16px}
 .flt .z{opacity:.5}
 .bar1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar1 b{font-size:20px}.bar1 label{margin-left:auto}
-.bar1 select{min-height:44px;border:1px solid #8A8A8A;border-radius:var(--rc);background:#fff;padding:0 12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips:not(:empty){padding:12px 0 0}.chips button{border:0;background:#fff;border-radius:var(--rc);min-height:38px;padding:0 16px;font-size:16px}.chips button::after{content:"✕";margin-left:8px;font-size:14px}.chips .clr{background:none;text-decoration:underline;color:var(--od);font-weight:500}.chips .clr::after{content:none}
+.bar1 select{min-height:44px;border:1px solid #6B6B6B;border-radius:var(--rc);background:#fff;padding:0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips:not(:empty){padding:12px 0 0}.chips button{border:0;background:#fff;border-radius:var(--rc);min-height:44px;padding:0 16px;font-size:16px}.chips button::after{content:"✕";margin-left:8px;font-size:14px}.chips .clr{background:none;text-decoration:underline;color:var(--od);font-weight:700}.chips .clr::after{content:none}
 #list{display:grid;gap:16px;margin-top:16px}
 .it{display:grid;grid-template-columns:200px 1fr 208px;gap:24px;padding:24px;background:#fff;border-radius:var(--r);position:relative;align-items:start}
 .it svg{border:1px solid var(--line);border-radius:var(--rc)}.it h2{font-size:24px;letter-spacing:-.01em}.it h2 a{text-decoration:none}.it h2 a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}.it:hover h2{text-decoration:underline;text-underline-offset:4px}
 .it .tl{font-size:16px;line-height:1.5;margin:4px 0 8px}.it dl{display:grid;grid-template-columns:76px 1fr;font-size:14px;margin-top:12px;line-height:1.75}.it dt{color:var(--mut)}
-.pz{font-size:14px;line-height:1.6}.pz strong{display:block;font-size:24px;line-height:1.35;letter-spacing:-.01em}.pz p+p{margin-top:8px}.pz .y{font-weight:700}
-@media(min-width:1001px){.pz{text-align:right}}.none{padding:48px 0}.tip{background:#fff;border-radius:var(--r);padding:24px;margin-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.tip p{flex:1 1 260px}.tip form,.tip #ar{flex:1 1 100%}.tip .find{margin-top:12px;max-width:640px}.tip #ar:empty{display:none}.tip #ar a{display:block;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}.tip #ar a:last-child{border:0;padding-bottom:0}.tip #ar b{font-size:20px}
-@media(max-width:1000px){.top{padding:32px 0 24px}.top h1{font-size:40px}.lay{grid-template-columns:1fr;gap:8px}.it{grid-template-columns:200px 1fr}.pz{grid-column:2}}
-@media(max-width:560px){.top h1{font-size:32px}.it{grid-template-columns:1fr;gap:16px;padding:16px}.pz{grid-column:1}.bar1 label{margin:0}}
+.pz{font-size:14px;line-height:1.6}.pz strong{display:block;font-size:24px;line-height:1.35;letter-spacing:-.01em}.pz p+p{margin-top:8px}.pz .y{font-weight:700;width:max-content;max-width:100%;border:1px solid var(--ink);border-radius:var(--rt);padding:0 8px}
+@media(min-width:1001px){.pz{text-align:right}.pz .y{margin-left:auto}}.none{padding:48px 0}.tip{background:#fff;border-radius:var(--r);padding:24px;margin-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.tip p{flex:1 1 260px}.tip form,.tip #ar{flex:1 1 100%}.tip .find{margin-top:12px;max-width:640px}.tip #ar:empty{display:none}.tip #ar a{display:block;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}.tip #ar a:last-child{border:0;padding-bottom:0}.tip #ar b{font-size:20px}
+@media(max-width:1000px){.top{padding:32px 0;margin-bottom:16px}.top h1{font-size:56px}.lay{grid-template-columns:1fr;gap:8px}.it{grid-template-columns:200px 1fr}.pz{grid-column:2}}
+@media(max-width:560px){.top h1{font-size:36px}.it{grid-template-columns:1fr;gap:16px;padding:16px}.pz{grid-column:1}.bar1 label{margin:0}}
 </style></head><body data-p="market">
-<main id="main" class="w"><div class="top"><h1 id="h">AI市集</h1><form class="find" id="f"><input id="q" name="q" aria-label="搜尋產品" placeholder="輸入產品、供應商或關鍵字"><button>搜尋</button></form></div>
+<main id="main" class="w"><div class="top band"><h1 id="h">AI市集</h1><form class="find" id="f"><input id="q" name="q" aria-label="搜尋產品" placeholder="輸入產品、供應商或關鍵字"><button>搜尋</button></form></div>
 <div class="lay"><details class="flt" id="flt" open><summary>篩選條件</summary><div id="fs"></div></details>
 <div><div class="bar1"><b id="n" role="status"></b><label class="sm">排序 <select id="s"><option value="upd">最近更新</option><option value="hot">熱門度</option><option value="rate">使用者評價</option></select></label></div><div class="chips" id="chips"></div><div id="list"></div>
 <div class="tip" id="tip"><p><b>AI 方案推薦</b><br>登入後輸入需求，系統列出相關產品與推薦理由。</p><button class="btn" id="ai">使用 AI 方案推薦</button></div></div></div></main>
