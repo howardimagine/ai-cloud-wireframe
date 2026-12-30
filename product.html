@@ -6,30 +6,30 @@
 <style>
 body{background:var(--soft)}
 .lay{display:grid;grid-template-columns:1fr 392px;gap:24px;align-items:start}
-.shot{background:#fff;padding:20px;border-radius:var(--r)}.shot>div>svg{border:1px solid var(--line);border-radius:12px;width:100%}
-.th{display:flex;gap:10px;margin-top:12px}.th button{position:relative;width:124px;padding:0;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:none}.th button[aria-pressed=true]{border-color:var(--ink)}
+.shot{background:#fff;padding:16px;border-radius:var(--r)}.shot>div>svg{border:1px solid var(--line);border-radius:var(--rc);width:100%}
+.th{display:flex;gap:8px;margin-top:12px}.th button{position:relative;width:124px;padding:0;border:2px solid var(--line);border-radius:var(--rc);overflow:hidden;background:none}.th button[aria-pressed=true]{border-color:var(--ink)}
 .th em{position:absolute;inset:0;background:#000000A8;color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:700}
-.vid{aspect-ratio:16/10;background:var(--dark);border-radius:12px;color:#fff;display:grid;place-content:center;text-align:center;gap:6px}
-.tabs{position:sticky;top:0;z-index:20;background:var(--soft);padding:16px 0 12px}.tabs>div{display:flex;gap:4px;padding:5px;background:#fff;border-radius:999px}
-.tabs button{flex:1 1 auto;min-height:46px;padding:0 10px;border:0;border-radius:999px;background:none;color:var(--mut);font:inherit;white-space:nowrap;cursor:pointer}.tabs button:hover{background:var(--soft);color:var(--ink)}.tabs button[aria-selected=true]{background:var(--dark);color:#fff;font-weight:700}
+.vid{aspect-ratio:16/10;background:var(--dark);border-radius:var(--rc);color:#fff;display:grid;place-content:center;text-align:center;gap:8px}
+.tabs{position:sticky;top:var(--dt);z-index:20;background:var(--soft);padding:16px 0 12px}.tabs>div{display:flex;gap:4px;padding:4px;background:#fff;border-radius:var(--r)}
+.tabs button{flex:1 1 auto;min-height:46px;padding:0 8px;border:0;border-radius:var(--ri);background:none;color:var(--mut);font:inherit;white-space:nowrap;cursor:pointer}.tabs button:hover{background:var(--soft);color:var(--ink)}.tabs button[aria-selected=true]{background:var(--dark);color:#fff;font-weight:700}
 .panel>:first-child{margin-top:0}.panel>*{scroll-margin-top:14px;outline:0}
-.sec{background:#fff;border-radius:var(--r);padding:34px 36px;margin-top:16px}.sec h2{font-size:26px;margin-bottom:16px}.sec p{max-width:44em}.sec h3{margin:24px 0 6px}
-.txt h2{font-size:22px;margin:34px 0 8px}.txt h2:first-child{margin-top:0}
-.kv div{display:grid;grid-template-columns:140px 1fr;padding:13px 0;border-bottom:1px solid var(--line)}.kv dt{color:var(--mut)}.kv div:first-child{padding-top:0}.kv div:last-child{border-bottom:0;padding-bottom:0}
-.test .t{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-bottom:30px}.test .t p{flex:1 1 220px}
-.sec .note{max-width:none}.note{background:var(--soft);border-radius:12px;padding:16px 20px;margin-top:28px;font-size:15px}.warn{background:var(--tint);margin:0 0 28px}
-.box{background:#fff;border-radius:var(--r);padding:28px;position:sticky;top:16px}
-.box h1{font-size:36px;letter-spacing:-1px;margin-top:12px}.box .tl{font-size:18px;line-height:1.5;margin:2px 0 8px}
-.pr{margin-top:20px}.pr strong{font-size:32px;letter-spacing:-1px;line-height:1.25;display:block}
-.mine{background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:18px;font-size:15px}.mine b{display:block}
-.cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0 24px}.cta .btn{padding:0 12px}.cta .p{grid-column:1/-1;min-height:52px;font-size:17px}
+.sec{background:#fff;border-radius:var(--r);padding:32px 32px;margin-top:16px}.sec h2{font-size:24px;margin-bottom:16px}.sec p{max-width:44em}.sec h3{margin:24px 0 8px}
+.txt h2{font-size:20px;margin:32px 0 8px}.txt h2:first-child{margin-top:0}
+.kv div{display:grid;grid-template-columns:140px 1fr;padding:12px 0;border-bottom:1px solid var(--line)}.kv dt{color:var(--mut)}.kv div:first-child{padding-top:0}.kv div:last-child{border-bottom:0;padding-bottom:0}
+.test .t{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-bottom:32px}.test .t p{flex:1 1 220px}
+.sec .note{max-width:none}.note{background:var(--soft);border-radius:var(--rc);padding:16px 16px;margin-top:24px;font-size:16px}.warn{background:var(--tint);margin:0 0 24px}
+.box{background:#fff;border-radius:var(--r);padding:24px;position:sticky;top:calc(16px + var(--dt))}
+.box h1{font-size:32px;letter-spacing:-.01em;margin-top:12px}.box .tl{font-size:20px;line-height:1.5;margin:4px 0 8px}
+.pr{margin-top:16px}.pr strong{font-size:32px;letter-spacing:-.01em;line-height:1.25;display:block}
+.mine{background:var(--soft);border-radius:var(--rc);padding:12px 16px;margin-top:16px;font-size:16px}.mine b{display:block}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 24px}.cta .btn{padding:0 12px}.cta .p{grid-column:1/-1;min-height:52px;font-size:16px}
 .box a:not(.tag),.kv a{color:var(--od)}
-.box .kv div{grid-template-columns:88px 1fr;padding:10px 0;font-size:15px}.box .kv div:first-child{border-top:1px solid var(--line)}
-.pol{background:var(--soft);border-radius:12px;padding:16px 18px;margin-top:14px;font-size:15px}.pol a{display:block;margin-top:4px}
-#trial .btn{margin-top:28px!important}
-.sim{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}.sim a{text-decoration:none;background:#fff;border-radius:var(--r);overflow:hidden;padding-bottom:22px}.sim svg{margin-bottom:18px}.sim a>:not(svg){margin-inline:22px}.sim b{font-size:20px;display:block}.sim a:hover b{text-decoration:underline;text-underline-offset:4px}
+.box .kv div{grid-template-columns:88px 1fr;padding:8px 0;font-size:16px}.box .kv div:first-child{border-top:1px solid var(--line)}
+.pol{background:var(--soft);border-radius:var(--rc);padding:16px 16px;margin-top:12px;font-size:16px}.pol a{display:block;margin-top:4px}
+#trial .btn{margin-top:24px!important}
+.sim{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.sim a{text-decoration:none;background:#fff;border-radius:var(--r);overflow:hidden;padding-bottom:24px}.sim svg{margin-bottom:16px}.sim a>:not(svg){margin-inline:24px}.sim b{font-size:20px;display:block}.sim a:hover b{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1000px){.lay{display:flex;flex-direction:column;align-items:stretch;gap:16px}.box{position:static;order:-1}}
-@media(max-width:560px){.sim{grid-template-columns:1fr}.kv div{grid-template-columns:104px 1fr}.sec{padding:26px 20px}.box{padding:24px 20px}.box h1{font-size:32px}.shot{padding:12px}.tabs button{padding:0 4px;font-size:14px}.th button{width:31%}}
+@media(max-width:560px){.sim{grid-template-columns:1fr}.kv div{grid-template-columns:104px 1fr}.sec{padding:24px 16px}.box{padding:24px 16px}.box h1{font-size:32px}.shot{padding:12px}.tabs button{padding:0 4px;font-size:14px}.th button{width:31%}}
 </style></head><body data-p="market"><main id="main" class="w"></main>
 <script src="assets/data.js"></script><script src="assets/member.js"></script><script src="assets/site.js"></script><script>{
 const p=P.find(x=>x.id==new URLSearchParams(location.search).get('id'))||P[0],t=p.test,tr=p.trial,pr=p.price;
@@ -43,16 +43,16 @@ $('#main').innerHTML=`<div class="crumb"><a href="${F.home}">首頁</a>　/　<a
 <div class="shot"><div id="view" data-src="n"></div><div class="th" id="th"></div></div>
 <div class="tabs"><div role="tablist" aria-label="產品資訊">${groups.map(([n],i)=>`<button type="button" role="tab" id="tab${i}" aria-controls="panel${i}">${n}</button>`).join('')}</div></div>
 <div class="panel" role="tabpanel" id="panel0" aria-labelledby="tab0">
-<section class="sec txt" id="intro">${[['應用情境','scen'],['主要功能與規格','spec'],['解決的問題','solve'],['成功案例與效益','cases']].map(([h,k])=>`<h2>${h}</h2>${rt(k)}`).join('')}<p class="sm mut" style="margin-top:28px">以上內容由供應商提供。</p></section>
+<section class="sec txt" id="intro">${[['應用情境','scen'],['主要功能與規格','spec'],['解決的問題','solve'],['成功案例與效益','cases']].map(([h,k])=>`<h2>${h}</h2>${rt(k)}`).join('')}<p class="sm mut" style="margin-top:24px">以上內容由供應商提供。</p></section>
 </div>
 <div class="panel" role="tabpanel" id="panel1" aria-labelledby="tab1">
 <section class="sec" id="price"><h2>價格</h2>${kv([['產品價格',`<b>${money(pr.n)}</b>（含稅），${pr.unit}`],['計價方式',pr.mode],['額外費用',pr.extra?'有，內容見價格說明':'無']])}<h3>價格說明</h3>${rt('price')}</section>
-${tr.t!='none'?`<section class="sec" id="trial"><h2>${tr.t=='free'?'免費試用':'預約體驗'}</h2>${tr.t=='free'?`<h3>期間與功能限制</h3>${rt('trial')}<h3>申請方式</h3>`:''}${rt('how')}<button class="btn p" data-go style="margin-top:18px"></button></section>`:''}
+${tr.t!='none'?`<section class="sec" id="trial"><h2>${tr.t=='free'?'免費試用':'預約體驗'}</h2>${tr.t=='free'?`<h3>期間與功能限制</h3>${rt('trial')}<h3>申請方式</h3>`:''}${rt('how')}<button class="btn p" data-go style="margin-top:16px"></button></section>`:''}
 </div>
 <div class="panel" role="tabpanel" id="panel2" aria-labelledby="tab2">
 <section class="sec" id="test"><h2>上架檢測結果</h2>${t?`<div class="test" data-src="p"><div class="t"><p><b>${p.name} ${t.ver}</b><br><span class="mut sm">${t.date} 檢測${t.task?'，'+t.task:''}</span></p><button class="btn p" data-x="示意：此處下載檢測報告 PDF">下載檢測報告（PDF）</button></div>
 ${t.ver!=p.ver?`<div class="note warn">目前產品為 ${p.ver}，以下是 ${t.ver} 的檢測結果。</div>`:''}${levels(t.items)}
-<p class="mut" style="margin-top:26px">詳見檢測報告。</p></div>`:`<p>本年度的上架檢測對象是「大型語言模型對話型」與「影像辨識」產品。${p.name}屬於「${p.kind.replace('・','，')}」，不在檢測範圍，因此沒有檢測報告。</p>`}</section>
+<p class="mut" style="margin-top:24px">詳見檢測報告。</p></div>`:`<p>本年度的上架檢測對象是「大型語言模型對話型」與「影像辨識」產品。${p.name}屬於「${p.kind.replace('・','，')}」，不在檢測範圍，因此沒有檢測報告。</p>`}</section>
 <section class="sec" id="model"><h2>AI 模型</h2>${kv([['AI 類型',p.kind],['使用模型',p.base],['模型開發者',p.dev],['產品版本',`${p.ver}（${p.rel} 發布）`],['部署方式',p.deploy.join('、')],['混合部署',p.hybrid?'支援':'不支援']])}</section>
 <section class="sec" id="sup"><h2>供應商</h2><div class="rt" data-src="v"><p>${p.about}</p></div><div style="margin-top:16px">${kv([['公司名稱',p.sup+'股份有限公司'],['統一編號','00000000（示意）'],['所在縣市',p.city],['設立日期',p.since],['產品來源',p.role],p.maker&&['原廠',p.maker]])}</div></section>
 ${p.sla?`<section class="sec" id="sla"><h2>服務水準</h2>${kv(p.sla)}</section>`:''}
@@ -64,7 +64,7 @@ ${p.sla?`<section class="sec" id="sla"><h2>服務水準</h2>${kv(p.sla)}</sectio
 <div class="mine" data-src="p" id="mine" hidden></div><div class="cta"><button class="btn p" data-go></button>${tr.t!='none'?'<button class="btn" data-msg>私訊供應商</button>':''}<button class="btn" data-out-site ${tr.t=='none'?'style="grid-column:1/-1"':''}>前往產品網站</button></div>
 ${kv([['適用行業',p.inds.join('、')],['公司人數',sizeText(p.sizes)],['部署方式',p.deploy.join('、')],['上架檢測',t?'<a href="#test">檢測結果與報告</a>':'不在檢測範圍'],['資安檢測',`${p.sec}（${p.secd}）`],['公司認證',p.iso.map(([a,b])=>`${a}，有效至 ${b}`).join('<br>')]])}
 <div class="pol" data-src="p"><b>可搭配的政策資源</b><a href="#" data-x>中小企業數位轉型補助，受理至 116/02/26</a></div></aside></div>
-<section style="padding-top:52px"><h2>其他相關產品</h2><div class="sim">${sim.map(x=>`<a href="?id=${x.id}">${art(x.art)}<b>${x.name}</b><p class="mut">${x.tag}</p></a>`).join('')}</div></section>`;
+<section style="padding-top:48px"><h2>其他相關產品</h2><div class="sim">${sim.map(x=>`<a href="?id=${x.id}">${art(x.art)}<b>${x.name}</b><p class="mut">${x.tag}</p></a>`).join('')}</div></section>`;
 const show=i=>{$('#view').innerHTML=i==2?'<div class="vid"><b>操作說明影片</b><span>1–5 分鐘，嵌入供應商提供的連結</span></div>':art(i?'report':p.art,p.name+(i?'報表畫面':'主要畫面'));$$('#th button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i))};
 $('#th').innerHTML=[p.art,'report',p.art].map((k,i)=>`<button type="button" aria-label="${['主要畫面','報表畫面','操作影片'][i]}">${art(k)}${i==2?'<em>影片</em>':''}</button>`).join('');
 $$('#th button').forEach((b,i)=>b.onclick=()=>show(i));show(0);
@@ -74,7 +74,7 @@ window.onState=()=>{$$('[data-go]').forEach(b=>b.textContent=actText(p));const t
 {const u=new URLSearchParams(location.search),k=u.get('do');if(WHY[k]){u.delete('do');history.replaceState(null,'','?'+u);if(ST.in)act(k,p)}}
 const tabs=$$('.tabs button'),panels=$$('.panel');
 const open=k=>{tabs.forEach((b,n)=>{b.setAttribute('aria-selected',n==k);b.tabIndex=n==k?0:-1});panels.forEach((x,n)=>x.hidden=n!=k)};
-const pick=k=>{open(k);history.replaceState(null,'','#'+groups[k][1][0]);const y=panels[k].getBoundingClientRect().top;if(y<80)scrollBy(0,y-90)};
+const pick=k=>{open(k);history.replaceState(null,'','#'+groups[k][1][0]);const y=panels[k].getBoundingClientRect().top;if(y<80+parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--dt")))scrollBy(0,y-90)};
 const goSec=id=>{const k=groups.findIndex(g=>g[1].includes(id)),el=$('#'+id);if(k<0||!el)return;open(k);history.replaceState(null,'','#'+id);el.scrollIntoView();el.tabIndex=-1;el.focus({preventScroll:true})};
 tabs.forEach((b,i)=>{b.onclick=()=>pick(i);b.onkeydown=e=>{const n=tabs.length,k={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];if(k!=null){e.preventDefault();pick(k);tabs[k].focus()}}});
 $$('.box a[href^="#"]:not([data-x])').forEach(a=>a.onclick=e=>{e.preventDefault();goSec(a.hash.slice(1))});

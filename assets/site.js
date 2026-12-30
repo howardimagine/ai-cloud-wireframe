@@ -27,7 +27,7 @@ const art=(k,t='')=>`<svg viewBox="0 0 640 400" font-family="'Noto Sans TC','Pin
 {const on=document.body.dataset.p,m=q=>F.market+'?'+q,X='href="#" data-x';
 const drop=(t,k,g)=>`<div class="has"><button type="button" aria-expanded="false" class="${on==k?'on':''}">${t}</button><div class="drop">${g.map(([h,l])=>`<div><b>${h}</b>${l.map(([n,u])=>`<a ${u?`href="${u}"`:X}>${n}</a>`).join('')}</div>`).join('')}</div></div>`;
 document.body.insertAdjacentHTML('afterbegin',`<a class="skip" href="#main">跳到主要內容</a><div class="demo">線框稿，非正式網站，內容均為示意<span><a href="compare.html">前台 demo 對照</a><a href="fields.html">須知與欄位</a></span></div><header><div class="w"><a class="logo" href="${F.home}">AI雲平台</a><nav class="main" id="nav" aria-label="主選單">
-${drop('AI市集','market',[['產品查詢',[['全部產品',F.market],['可免費試用',m('trial=free')],['有上架檢測報告',m('test=1')],['AI 方案推薦']]],['依營運功能',CATS.map(c=>[c,m('cat='+c)])],['政府計畫實證',[['智慧雨林計畫',m('plan=智慧雨林計畫')],['中企署 SME AI',m('plan=中企署 SME AI')],['產發署 AI 工具庫',m('plan=產發署 AI 工具庫')]]]])}
+${drop('AI市集','market',[['產品查詢',[['全部產品',F.market],['可免費試用',m('trial=free')],['有上架檢測報告',m('test=1')],['AI 方案推薦']]],['依部門',CATS.map(c=>[c,m('cat='+c)])],['政府計畫實證',[['智慧雨林計畫',m('plan=智慧雨林計畫')],['中企署 SME AI',m('plan=中企署 SME AI')],['產發署 AI 工具庫',m('plan=產發署 AI 工具庫')]]]])}
 <div><a ${X}>數位診斷</a></div>${drop('產業沙盒','',[['模型訓練沙盒',[['沙盒介紹'],['我的專案'],['成果輸出申請']]]])}${drop('元件庫','',[['資料集',[['瀏覽資料集'],['註冊資料集']]]])}<div><a ${X}>政策資源</a></div></nav>
 <div class="acct" id="acct"></div><button class="btn burger" type="button" aria-expanded="false" aria-controls="nav">選單</button></div></header>`);
 document.body.insertAdjacentHTML('beforeend',`<footer><div class="w"><b>AI雲平台｜數位發展部數位產業署</b><nav aria-label="頁尾">${['關於平台','上架須知','上架檢測說明','常見問題','網站導覽','隱私權政策','資訊安全政策','無障礙聲明'].map(t=>`<a ${X}>${t}</a>`).join('')}</nav><p class="mut">產品資訊由供應商提供並經遴選審查，交易與服務由供應商負責。</p></div></footer><dialog id="dlg" aria-labelledby="dt"></dialog>`);
@@ -38,8 +38,10 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape')$$('.has.open').forEa
 document.addEventListener('click',e=>{const a=e.target.closest('[data-x]');if(a){e.preventDefault();toast(a.dataset.x||'此頁不在本次設計範圍')}if(!e.target.closest('.has'))$$('.has.open').forEach(h=>h.classList.remove('open'))});}
 /* 標示資料來源：溝通用，區分哪些資訊可以排版、哪些只能原樣顯示 */
 if($('[data-src]')||document.body.dataset.p=='market'){
-document.body.insertAdjacentHTML('beforeend',`<div class="srcbar"><button class="btn" type="button" id="srcb" aria-pressed="false">標示資料來源</button><ul>${[['f','固定欄位：可排版、篩選、比較'],['v','供應商富文字：原樣顯示'],['p','平台產生'],['n','申請表沒有這個欄位']].map(([k,t])=>`<li><i data-k="${k}"></i>${t}</li>`).join('')}</ul></div>`);
-const set=o=>{document.body.classList.toggle('src',o);$('#srcb').ariaPressed=o;$('#srcb').textContent=o?'關閉標示':'標示資料來源'};
+$('.demo span').insertAdjacentHTML('beforeend','<button type="button" id="srcb" aria-pressed="false">標示資料來源</button>');
+$('.demo').insertAdjacentHTML('beforeend',`<ul class="srcbar">${[['f','固定欄位'],['v','供應商富文字'],['p','平台產生'],['n','申請表沒有']].map(([k,t])=>`<li><i data-k="${k}"></i>${t}</li>`).join('')}</ul>`);
+const fit=()=>document.documentElement.style.setProperty('--dt',document.body.classList.contains('src')?$('.demo').offsetHeight+'px':'0px');addEventListener('resize',fit);
+const set=o=>{document.body.classList.toggle('src',o);$('#srcb').ariaPressed=o;$('#srcb').textContent=o?'關閉標示':'標示資料來源';fit()};
 $('#srcb').onclick=()=>set(!document.body.classList.contains('src'));if(new URLSearchParams(location.search).get('src')=='1')set(true)}
 let tt;function toast(s){$('.toast')?.remove();($('dialog[open]')||document.body).insertAdjacentHTML('beforeend','<div class="toast" role="status"></div>');$('.toast').textContent=s;clearTimeout(tt);tt=setTimeout(()=>$('.toast')?.remove(),2600)}
 function esc(s){return s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';')}

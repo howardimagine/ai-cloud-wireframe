@@ -5,23 +5,23 @@
 <link rel="stylesheet" href="assets/site.css">
 <style>
 body{background:var(--soft)}
-.top{padding:52px 0 36px}.top h1{font-size:48px;letter-spacing:-1.2px;margin-bottom:18px}.top .find{max-width:640px}
-.lay{display:grid;grid-template-columns:232px 1fr;gap:36px;align-items:start}
-.flt fieldset{border:0;margin:0;padding:0 0 22px}.flt legend{float:left;width:100%;font-weight:700;margin-bottom:4px}
-.flt label{display:flex;gap:10px;align-items:center;padding:5px 0;clear:both;font-size:15px;cursor:pointer;line-height:1.45}.flt label span{margin-left:auto;color:var(--mut);font-size:14px}
-.flt input{width:18px;height:18px;margin:0;accent-color:var(--od);flex:none}.flt summary{font-weight:700;cursor:pointer;padding:10px 0 16px}
+.top{padding:48px 0 32px}.top h1{font-size:40px;letter-spacing:-.01em;margin-bottom:16px}.top .find{max-width:640px}
+.lay{display:grid;grid-template-columns:232px 1fr;gap:32px;align-items:start}
+.flt fieldset{border:0;margin:0;padding:0 0 24px}.flt legend{float:left;width:100%;font-weight:700;margin-bottom:4px}
+.flt label{display:flex;gap:8px;align-items:center;padding:4px 0;clear:both;font-size:14px;cursor:pointer;line-height:1.45}.flt label span{margin-left:auto;color:var(--mut);font-size:14px}
+.flt input{width:18px;height:18px;margin:0;accent-color:var(--od);flex:none}.flt summary{font-weight:700;cursor:pointer;padding:8px 0 16px}
 .flt .z{opacity:.5}
-.bar1{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.bar1 b{font-size:20px}.bar1 label{margin-left:auto}
-.bar1 select{min-height:44px;border:1px solid #8A8A8A;border-radius:12px;background:#fff;padding:0 12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips:not(:empty){padding:14px 0 0}.chips button{border:0;background:#fff;border-radius:999px;min-height:38px;padding:0 16px;font-size:15px}.chips button::after{content:"✕";margin-left:8px;font-size:12px}.chips .clr{background:none;text-decoration:underline;color:var(--od);font-weight:500}.chips .clr::after{content:none}
+.bar1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar1 b{font-size:20px}.bar1 label{margin-left:auto}
+.bar1 select{min-height:44px;border:1px solid #8A8A8A;border-radius:var(--rc);background:#fff;padding:0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips:not(:empty){padding:12px 0 0}.chips button{border:0;background:#fff;border-radius:var(--rc);min-height:38px;padding:0 16px;font-size:16px}.chips button::after{content:"✕";margin-left:8px;font-size:14px}.chips .clr{background:none;text-decoration:underline;color:var(--od);font-weight:500}.chips .clr::after{content:none}
 #list{display:grid;gap:16px;margin-top:16px}
-.it{display:grid;grid-template-columns:220px 1fr 184px;gap:26px;padding:24px;background:#fff;border-radius:var(--r);position:relative;align-items:start}
-.it svg{border:1px solid var(--line);border-radius:12px}.it h2{font-size:24px;letter-spacing:-.4px}.it h2 a{text-decoration:none}.it h2 a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}.it:hover h2{text-decoration:underline;text-underline-offset:4px}
-.it .tl{font-size:17px;line-height:1.5;margin:2px 0 10px}.it dl{display:grid;grid-template-columns:76px 1fr;font-size:15px;margin-top:14px;line-height:1.75}.it dt{color:var(--mut)}
-.pz{font-size:15px}.pz strong{display:block;font-size:24px;line-height:1.35;letter-spacing:-.5px}.pz p+p{margin-top:8px}.pz .y{font-weight:700}
-.none{padding:48px 0}.tip{background:#fff;border-radius:var(--r);padding:28px;margin-top:16px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}.tip p{flex:1 1 260px}.tip form,.tip #ar{flex:1 1 100%}.tip .find{margin-top:14px;max-width:640px}.tip #ar:empty{display:none}.tip #ar a{display:block;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}.tip #ar a:last-child{border:0;padding-bottom:0}.tip #ar b{font-size:18px}
-@media(max-width:1000px){.top{padding:36px 0 24px}.top h1{font-size:40px}.lay{grid-template-columns:1fr;gap:8px}.it{grid-template-columns:200px 1fr}.pz{grid-column:2}}
-@media(max-width:560px){.top h1{font-size:34px}.it{grid-template-columns:1fr;gap:16px;padding:18px}.pz{grid-column:1}.bar1 label{margin:0}}
+.it{display:grid;grid-template-columns:200px 1fr 208px;gap:24px;padding:24px;background:#fff;border-radius:var(--r);position:relative;align-items:start}
+.it svg{border:1px solid var(--line);border-radius:var(--rc)}.it h2{font-size:24px;letter-spacing:-.01em}.it h2 a{text-decoration:none}.it h2 a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}.it:hover h2{text-decoration:underline;text-underline-offset:4px}
+.it .tl{font-size:16px;line-height:1.5;margin:4px 0 8px}.it dl{display:grid;grid-template-columns:76px 1fr;font-size:14px;margin-top:12px;line-height:1.75}.it dt{color:var(--mut)}
+.pz{font-size:14px;line-height:1.6}.pz strong{display:block;font-size:24px;line-height:1.35;letter-spacing:-.01em}.pz p+p{margin-top:8px}.pz .y{font-weight:700}
+@media(min-width:1001px){.pz{text-align:right}}.none{padding:48px 0}.tip{background:#fff;border-radius:var(--r);padding:24px;margin-top:16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}.tip p{flex:1 1 260px}.tip form,.tip #ar{flex:1 1 100%}.tip .find{margin-top:12px;max-width:640px}.tip #ar:empty{display:none}.tip #ar a{display:block;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}.tip #ar a:last-child{border:0;padding-bottom:0}.tip #ar b{font-size:20px}
+@media(max-width:1000px){.top{padding:32px 0 24px}.top h1{font-size:40px}.lay{grid-template-columns:1fr;gap:8px}.it{grid-template-columns:200px 1fr}.pz{grid-column:2}}
+@media(max-width:560px){.top h1{font-size:32px}.it{grid-template-columns:1fr;gap:16px;padding:16px}.pz{grid-column:1}.bar1 label{margin:0}}
 </style></head><body data-p="market">
 <main id="main" class="w"><div class="top"><h1 id="h">AI市集</h1><form class="find" id="f"><input id="q" name="q" aria-label="搜尋產品" placeholder="輸入產品、供應商或關鍵字"><button>搜尋</button></form></div>
 <div class="lay"><details class="flt" id="flt" open><summary>篩選條件</summary><div id="fs"></div></details>
@@ -30,7 +30,7 @@ body{background:var(--soft)}
 <script src="assets/data.js"></script><script src="assets/member.js"></script><script src="assets/site.js"></script><script>{
 const url=p=>F.product+'?id='+p.id;
 const G=[['trial','試用方式',{free:'免費試用',book:'預約體驗'},p=>[p.trial.t]],
-['cat','營運功能',CATS,p=>p.cats],
+['cat','部門',CATS,p=>p.cats],
 ['ind','適用行業',['不限產業','製造業','營建工程業','批發及零售業','住宿及餐飲業','醫療保健及社會工作服務業'],p=>p.inds.includes('不限產業')?['*','不限產業']:p.inds],
 ['size','公司人數',SIZES,p=>p.sizes.map(i=>SIZES[i])],
 ['mode','計價方式',['訂閱制','用量計費','年度授權','一次性買斷'],p=>[p.price.mode]],
@@ -53,7 +53,7 @@ function draw(){
  if(q)add('「'+q+'」',()=>{q=$('#q').value=''});
  G.forEach(([k,,o])=>S[k].forEach(v=>add((pairs(o).find(x=>x[0]==v)||[0,v])[1],()=>S[k].delete(v))));
  if(C.children.length>1)add('清除全部',()=>{q=$('#q').value='';G.forEach(g=>S[g[0]].clear())},'clr');
- $('#list').innerHTML=L.map(p=>`<article class="it"><div data-src="n">${art(p.art)}</div><div><h2><a href="${url(p)}">${p.name}</a></h2><p class="tl"><span data-src="n">${p.tag}</span></p><div class="tags" data-src="f">${p.plans.map(t=>`<span class="tag plan">${t}</span>`).join('')}${p.cats.map(t=>`<span class="tag">${t}</span>`).join('')}</div><dl data-src="f"><dt>供應商</dt><dd>${p.sup}（${p.role}）</dd><dt>適用行業</dt><dd>${p.inds.join('、')}</dd><dt>公司人數</dt><dd>${sizeText(p.sizes)}</dd><dt>部署方式</dt><dd>${p.deploy.join('、')}</dd></dl></div><div class="pz"><p data-src="f"><strong>${money(p.price.n)}</strong>${p.price.mode}，${p.price.unit}</p><p data-src="${trialState(p.id)?'p':'f'}" class="${p.trial.t=='none'?'mut':'y'}">${(trialState(p.id)||[trialText(p.trial)])[0]}</p>${p.test?'<p data-src="p">有上架檢測報告</p>':''}<p data-src="p" class="mut">評價 ${p.rate.toFixed(1)}（${p.rn} 則）</p></div></article>`).join('')||'<div class="none"><h2>沒有符合的產品</h2><p>請移除部分條件或更換關鍵字。</p></div>';
+ $('#list').innerHTML=L.map(p=>`<article class="it"><div data-src="n">${art(p.art)}</div><div><h2><a href="${url(p)}">${p.name}</a></h2><p class="tl"><span data-src="n">${p.tag}</span></p><div class="tags" data-src="f">${p.plans.map(t=>`<span class="tag plan">${t}</span>`).join('')}${p.cats.map(t=>`<span class="tag">${t}</span>`).join('')}</div><dl data-src="f"><dt>供應商</dt><dd>${p.sup}（${p.role}）</dd><dt>適用行業</dt><dd>${p.inds.join('、')}</dd><dt>公司人數</dt><dd>${sizeText(p.sizes)}</dd><dt>部署方式</dt><dd>${p.deploy.join('、')}</dd></dl></div><div class="pz"><p data-src="f"><strong>${money(p.price.n)}</strong>${(p.price.mode+'，'+p.price.unit).split('，').map((x,i,a)=>`<span class="nb">${x}${i<a.length-1?'，':''}</span>`).join('')}</p><p data-src="${trialState(p.id)?'p':'f'}" class="${p.trial.t=='none'?'mut':'y'}">${(trialState(p.id)||[trialText(p.trial)])[0]}</p>${p.test?'<p data-src="p">有上架檢測報告</p>':''}<p data-src="p" class="mut">評價 ${p.rate.toFixed(1)}（${p.rn} 則）</p></div></article>`).join('')||'<div class="none"><h2>沒有符合的產品</h2><p>請移除部分條件或更換關鍵字。</p></div>';
  const u=new URLSearchParams();if(q)u.set('q',q);G.forEach(([k])=>S[k].forEach(v=>u.append(k,v)));try{history.replaceState(0,'',location.pathname+(u+''?'?'+u:''))}catch{}
 }
 $('#fs').onchange=e=>{const i=e.target;S[i.dataset.k][i.checked?'add':'delete'](i.value);draw()};
