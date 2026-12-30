@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>網站架構與須知欄位揭露</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap"><link rel="stylesheet" href="assets/site.css">
+<style>
+.cover{background:var(--o);color:#fff;padding:44px 0 48px}.cover h1{font-size:40px;letter-spacing:-.8px}.cover p{font-size:19px;font-weight:700;max-width:38em;margin-top:12px}
+.jump{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:9}.jump .w{display:flex;gap:26px;overflow-x:auto}.jump a{flex:none;padding:14px 0;text-decoration:none;font-weight:500}
+section{padding-top:56px}section>p{max-width:46em;margin:10px 0 0}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:26px;border-top:2px solid var(--ink)}
+.sum div{padding:16px 20px 4px 0}.sum strong{font-size:46px;line-height:1.1;display:block;letter-spacing:-1.5px}.sum b{font-size:17px}.sum p{font-size:14px;color:var(--mut)}
+.map{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:24px}
+.map>div,.wide{border:1px solid var(--line);border-top:4px solid var(--o);border-radius:0 0 4px 4px;padding:14px 16px}
+.map h3{margin-bottom:6px}.map li,.wide li{padding:5px 0;line-height:1.5;font-size:14.5px}.map li li{padding:2px 0 2px 14px;color:var(--mut)}
+.root{display:inline-block;background:var(--ink);color:#fff;border-radius:4px;padding:10px 22px;font-weight:700;margin-top:24px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.wide{border-top-color:var(--ink)}.wide ul{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.b{display:inline-block;font-size:13px;line-height:1.5;border-radius:3px;padding:0 6px;white-space:nowrap}.b.d{background:var(--od);color:#fff}.b.l{border:1px solid #8A8A8A}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:14px}
+.late{background:var(--soft);border-radius:4px;padding:16px 20px;margin-top:14px;font-size:14.5px}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 12px}.fl button{border:1px solid #CFCFCF;background:#fff;border-radius:999px;min-height:44px;padding:0 16px}.fl button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.6}th{text-align:left;border-bottom:2px solid var(--ink);padding:8px 12px 8px 0;white-space:nowrap}td{border-bottom:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}
+td:first-child{font-weight:500}tr.g td{background:var(--soft);font-weight:700;padding:8px 12px;border:0}
+.c{white-space:nowrap;font-weight:700}.c::before{content:"";display:inline-block;width:11px;height:11px;margin-right:7px;border:2px solid var(--ink);border-radius:50%}.c.A::before{background:var(--o);border-color:var(--o)}.c.B::before{background:linear-gradient(90deg,var(--o) 50%,#fff 50%);border-color:var(--o)}.c.C::before{border-radius:0;background:var(--ink)}.c.D{color:var(--mut)}.c.D::before{border-color:#8A8A8A}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:24px}.pg .im{display:block;height:300px;overflow:hidden;border:1px solid var(--line);border-radius:4px;margin-bottom:14px}.pg h3{font-size:20px}.pg li{padding:4px 0;font-size:14.5px}.pg img{width:100%}
+.ask{counter-reset:a;border-top:2px solid var(--ink);margin-top:22px}.ask li{display:grid;grid-template-columns:1fr 1fr 190px;gap:28px;padding:16px 0;border-bottom:1px solid var(--line)}.ask b{display:block;font-size:16px}.ask p{font-size:14.5px}
+@media(max-width:1000px){.map{grid-template-columns:1fr 1fr}.sum{grid-template-columns:1fr 1fr}.r2,.pg{grid-template-columns:1fr}.ask li{grid-template-columns:1fr;gap:6px}}
+@media(max-width:560px){.map,.wide ul{grid-template-columns:1fr}.cover h1{font-size:30px}#m{min-width:720px}}
+@media print{.jump,.fl{display:none}.cover,.b,.root{print-color-adjust:exact}tr{break-inside:avoid}}
+.docs{border-bottom:1px solid var(--line)}.docs .w{display:flex;flex-wrap:wrap;gap:0 26px}.docs a{padding:12px 0;text-decoration:none;border-bottom:3px solid transparent}.docs a[aria-current]{font-weight:700;border-color:#222}
+</style></head><body>
+<nav class="docs" aria-label="文件"><div class="w"><a href="compare.html">前台 demo 對照</a><a href="fields.html" aria-current="page">須知與欄位</a><a href="index.html?as=guest">線框稿 demo</a></div></nav>
+<div class="cover"><div class="w"><h1>AI雲平台 115 年度<br>網站架構與須知欄位揭露</h1><p>前台只放企業選購時用得到的資訊。檢測報告提供下載，並以簡單級距呈現各項結果；審查與聯絡用的資料留在後台。</p></div></div>
+<nav class="jump" aria-label="章節"><div class="w"><a href="#s1">須知欄位</a><a href="#s2">網站架構</a><a href="#s3">主要頁面</a><a href="#s4">待確認事項</a></div></nav>
+<main class="w">
+<section id="s1"><h2>須知填報欄位，哪些放上前台</h2><p>依「AI市集上架遴選申請須知（1151228 版）」附表1至4整理。檢測報告與檢測級距是檢測單位的產出，不是業者填報，也一併列入。</p>
+<div class="sum" id="sum"></div><div class="fl" id="fl" role="group" aria-label="依處理方式篩選"></div>
+<div class="sc" tabindex="0" role="region" aria-label="欄位揭露表"><table id="m"><thead><tr><th>須知欄位</th><th>前台處理</th><th>出現位置</th><th>怎麼呈現／為什麼</th></tr></thead><tbody></tbody></table></div>
+<h3 style="margin-top:40px">須知 1224 版與 1228 版的差異</h3><p>只列會影響網站的項目，其餘為用詞與格式修正。</p><div class="sc" tabindex="0" role="region" aria-label="須知版本差異表"><table><thead><tr><th>項目</th><th>1224 版</th><th>1228 版</th><th>網站調整</th></tr></thead><tbody><tr><td>檢測結果的級距</td><td>未定義計分方式</td><td>對話型：答題率達60%者，依雲端或地端，以15個主流模型的分數分布評定前標、均標或後標；未達60%只揭露「答題率未達60%」</td><td>檢測區塊改用級距，不再顯示百分比</td></tr><tr><td>揭露範圍</td><td>同意揭露「檢測報告」</td><td>同意依規定揭露「檢測結果」</td><td>前台顯示級距有了依據</td></tr><tr><td>影像辨識指標</td><td>攻擊防禦率等</td><td>改稱 AI資安防禦率、影像分類答對率、平均精確率；沒有級距</td><td>前台只標「已完成檢測」，數值看報告</td></tr><tr><td>搭配硬體</td><td>免填或填「無」</td><td>沒有也要填「無」</td><td>價格區塊一律顯示，沒有就寫「無」</td></tr><tr><td>產品來源</td><td>代理經銷</td><td>代理或經銷</td><td>標籤文字已改</td></tr><tr><td>適用行業</td><td>有「其他服務業」</td><td>刪除此選項</td><td>篩選與示意產品原本就沒用到，不需調整</td></tr><tr><td>資安檢測報告</td><td>正文已有第三方免附原始碼檢測，附表3仍寫一律檢附</td><td>附表3與正文一致：無法取得原始碼的部分可免附</td><td>前台照實列出已做的項目，不因缺少原始碼檢測而加註</td></tr><tr><td>機房位置</td><td>只寫在附表4切結書</td><td>正文也寫明：運算、儲存與備援機房均不得設於中國大陸、香港或澳門</td><td>屬資格審查，前台不顯示</td></tr></tbody></table></div></section>
+
+<section id="s2"><h2>115 年度網站架構</h2><p>依需求說明書 v6 清稿版的第一階段範圍。選單只放本年度會完成的功能，後續年度的項目先不出現，避免使用者點進空頁。</p>
+<div class="root">AI雲平台　首頁　<span class="b d">Beta</span></div>
+<div class="map">
+<div><h3>AI市集</h3><ul><li>產品列表　<span class="b d">Beta</span><ul><li>搜尋、篩選、排序</li><li>政府計畫實證篩選</li></ul></li><li>產品頁　<span class="b d">Beta</span><ul><li>檢測結果與報告下載</li><li>試用、私訊、前往網站</li></ul></li><li>AI 方案推薦　<span class="b l">登入</span></li></ul></div>
+<div><h3>數位診斷</h3><ul><li>選擇產業</li><li>填答問卷</li><li>診斷結果<ul><li>量化分數與階段</li><li>同產業對照</li><li>推薦產品</li></ul></li></ul></div>
+<div><h3>產業沙盒</h3><ul><li>沙盒介紹</li><li>我的專案　<span class="b l">登入</span><ul><li>成員與權限</li><li>線上開發環境</li><li>算力用量</li></ul></li><li>成果輸出申請　<span class="b l">登入</span></li></ul></div>
+<div><h3>元件庫</h3><ul><li>資料集列表</li><li>資料集頁<ul><li>說明、授權、版本</li><li>預覽與範例下載</li></ul></li><li>完整取用　<span class="b l">登入</span></li><li>註冊資料集　<span class="b l">登入</span></li></ul></div>
+<div><h3>政策資源</h3><ul><li>資源列表<ul><li>獎勵補助</li><li>人才培育</li><li>輔導資源</li></ul></li><li>連至政策資源平台</li></ul></div></div>
+<div class="r2"><div class="wide"><h3>企業會員專區　<span class="b l">登入</span></h3><ul><li>總覽（待處理、推薦、診斷結果）</li><li>試用與採用（憑證、評價、紀錄匯出）</li><li>訊息</li><li>公司資料（通知、帳號）</li></ul></div>
+<div class="wide"><h3>業者專區「我要上架」　<span class="b l">登入</span></h3><ul><li>上架說明與申請問答（免登入）</li><li>上架申請（附表1至4）</li><li>進度查詢與補件</li><li>產品頁維護</li><li>試用名額與開通回報</li><li>私訊回覆</li></ul></div>
+<div class="wide"><h3>共用頁面</h3><ul><li>登入、註冊、重設密碼</li><li>最新消息</li><li>上架須知、檢測說明</li><li>關於平台、常見問題</li><li>網站導覽、無障礙聲明</li><li>隱私權、資訊安全政策</li></ul></div>
+<div class="wide"><h3>管理後台　<span class="b l">審查人員、平台管理者</span></h3><ul><li>派案、審查、補件</li><li>效期、複評、下架</li><li>試用名額與開通統計</li><li>沙盒專案與算力配額</li><li>資料集審核發佈</li><li>營運數據儀表板</li><li>內容與標籤管理</li><li>會員、權限、日誌</li></ul></div></div>
+<div class="key"><span><span class="b d">Beta</span>　116/01/15 前上線（第一階段）</span><span>未標示者　116/03/26 前正式上線（第二階段）</span><span><span class="b l">登入</span>　需登入或指定角色</span></div>
+<p class="sm mut">需求書只指定 Beta 至少要有首頁與主要頁面介面，其餘項目的分期為設計建議。</p>
+<div class="late"><b>115 年度不放進選單</b>　沙盒徵案申請與審議、服務試用沙盒、模型部署服務；元件庫的 Model、Skill、MCP、Agent；公共型專區（政府軟體採購網）。舊版 mockup 的下拉選單含有其中幾項，本版已移除。</div></section>
+
+<section id="s3"><h2>主要頁面</h2><p>這三頁對應 Beta 版要求的首頁與方案瀏覽頁面。</p>
+<div class="pg"><div><a class="im" href="index.html"><img src="assets/preview_home.png" alt="首頁畫面"></a><h3><a href="index.html">首頁</a></h3><ul><li>搜尋框與六大營運功能，直接對應須知的應用類別</li><li>說明檢測結果怎麼看</li><li>帶往數位診斷、政策資源與業者上架</li></ul><p class="sm mut">需求書 3-1、3-2、5-1、1-3</p></div>
+<div><a class="im" href="market.html"><img src="assets/preview_market.png" alt="AI市集列表畫面"></a><h3><a href="market.html">AI市集（產品列表）</a></h3><ul><li>篩選條件來自須知勾選欄位與檢測產出</li><li>每列直接比較價格、適用人數、試用</li><li>只標示「有上架檢測報告」，不放分數，避免變成排名</li></ul><p class="sm mut">需求書 3-1-1、2-1-4</p></div>
+<div><a class="im" href="product.html?id=xiangjia"><img src="assets/preview_product.png" alt="產品頁畫面"></a><h3><a href="product.html?id=xiangjia">產品頁</a></h3><ul><li>檢測報告下載，搭配前標、均標、後標的三段圖示</li><li>內容分為三個分頁：產品介紹、計價方式（價格與試用）、服務資訊（檢測、模型與供應商）</li><li>價格與試用固定在右側</li><li>四種檢測情況：<a href="product.html?id=xiangjia#test">對話型</a>、<a href="product.html?id=gongan#test">影像辨識</a>、<a href="product.html?id=xiajian#test">版本已更新</a>、<a href="product.html?id=danju#test">不在檢測範圍</a></li></ul><p class="sm mut">需求書 2-1、4-1、4-2、1-2-1</p></div></div>
+<h3 style="margin-top:48px">企業會員登入後</h3><p>瀏覽產品與下載報告都不用登入。需要留下紀錄或聯絡供應商時才請使用者登入，登入後會回到原本的產品頁，繼續剛才的步驟。</p>
+<div class="pg"><div><a class="im" href="login.html?as=guest"><img src="assets/preview_login.png" alt="登入畫面"></a><h3><a href="login.html?as=guest">登入與註冊</a></h3><ul><li>電子信箱登入，附圖形驗證碼與忘記密碼</li><li><a href="login.html?as=guest&mode=register">註冊</a>時輸入統一編號，帶入公司登記資料</li><li>資服業者另用工商憑證，不在本次範圍</li></ul><p class="sm mut">需求書 1-1-1、1-1-2</p></div>
+<div><a class="im" href="member.html?as=member"><img src="assets/preview_member.png" alt="會員專區總覽畫面"></a><h3><a href="member.html?as=member">會員專區</a></h3><ul><li>總覽：待處理事項排最前面</li><li><a href="member.html?as=member#use">試用與採用</a>：憑證、評價、採用紀錄與匯出</li><li><a href="member.html?as=member#msg">訊息</a>、<a href="member.html?as=member#co">公司資料</a></li></ul><p class="sm mut">需求書 3-1-2、4-1-2、4-2-3、4-3-1、1-2</p></div>
+<div><a class="im" href="product.html?id=xiangjia&as=member&do=trial"><img src="assets/preview_trial.png" alt="領取試用憑證畫面"></a><h3><a href="product.html?id=xiangjia&as=member&do=trial">領取試用憑證</a></h3><ul><li>領取前列出期間、限制與資料處理方式</li><li>同意提供公司名稱與信箱後才發憑證</li><li><a href="product.html?id=gongan&as=member&do=trial">預約體驗</a>改為選擇時段</li></ul><p class="sm mut">需求書 4-1-2、4-2-1</p></div></div>
+<div class="sc" style="margin-top:28px" tabindex="0" role="region" aria-label="登入前後差異表"><table><thead><tr><th>位置</th><th>登入前</th><th>登入後</th></tr></thead><tbody><tr><td>頁首</td><td>我要上架、登入／註冊</td><td>未讀訊息數、公司名稱選單（會員專區、登出）</td></tr><tr><td>首頁</td><td>搜尋與分類、邀請填寫診斷</td><td>多一排待辦與試用：未讀訊息、試用中、待開通；診斷區改顯示上次結果</td></tr><tr><td>AI市集</td><td>AI 推薦按鈕，按下後請使用者登入</td><td>可直接輸入需求；使用中的產品標示「試用中」「待開通」等狀態</td></tr><tr><td>產品頁</td><td>試用、私訊、前往網站都先說明為何要登入</td><td>領取憑證、選預約時段、私訊；按鈕與提示跟著試用狀態改變</td></tr></tbody></table></div></section>
+
+<section id="s4"><h2>待確認事項</h2><p>須知與需求書有幾處對不起來，會直接影響前台畫面。以下附上本版設計先採用的做法。</p>
+<ol class="ask">
+<li><div><b>級距切點與影像辨識的呈現</b><p>1228 版訂出前標、均標、後標，但沒寫各級距的切點。影像辨識只列指標，沒有級距。</p></div><p>目前要求只顯示報告檔名，是否加上級距待討論。本版先顯示對話型的級距。影像辨識先標「已完成檢測」。須知明訂不設通過門檻，因此不寫「通過」。</p><p class="mut">數產署、檢測單位</p></li>
+<li><div><b>產品摘要怎麼來</b><p>須知沒有一句話介紹的欄位。</p></div><p>業者不用多填一次，與建置廠商確認能否用 AI 從已填內容產生摘要。本版以示意文字呈現。</p><p class="mut">建置廠商</p></li>
+<li><div><b>須知沒有收產品圖</b><p>附表3只收影片連結，附表4卻授權使用系統畫面。</p></div><p>本版以示意畫面呈現。若要顯示，附表3需增列系統畫面。</p><p class="mut">執行單位</p></li>
+<li><div><b>試用名額沒有填報欄位</b><p>需求書 4-1 要顯示剩餘名額並核發憑證，須知只問試用期間與限制。</p></div><p>本版不顯示名額。若要做，附表3需增列名額數、單位、期間與名額來源。</p><p class="mut">數產署、執行單位</p></li>
+<li><div><b>計價方案欄位是否要設計</b><p>需求書分固定、客製、混合，並要價格區間；須知分訂閱、用量、其他，且只填一個總價。</p></div><p>本版依須知分類，「其他」再依業者填寫內容標示為年度授權或買斷。是否另外設計多個方案的欄位待討論。</p><p class="mut">執行單位</p></li>
+<li><div><b>信任維度不同</b><p>需求書要標示「可解釋性」等供應商事實揭露；須知檢測的是透明性、隱私、AI資安、公平性、可靠性，沒有可解釋性欄位。</p></div><p>本版依須知。透明性由「AI 模型」區塊的模型揭露呈現，不給分數。</p><p class="mut">數產署</p></li>
+<li><div><b>資安檢測與公司認證的公開依據</b><p>切結書同意公開的是產品介紹、畫面、影片與上架檢測結果，沒有列出資安檢測摘要、ISO 認證與公司資料。</p></div><p>本版只顯示檢測項目與年月，不提供檔案。建議在附表4補上公開欄位清單。</p><p class="mut">執行單位、法務</p></li>
+<li><div><b>試用憑證的期限與領取上限</b><p>需求書要求每家企業有領取上限、憑證有效期，但沒有寫天數與次數。</p></div><p>示意以 14 天內開通、每項產品領一次呈現。</p><p class="mut">數產署、執行單位</p></li>
+<li><div><b>評價怎麼公開</b><p>需求書要有服務評價功能，沒有寫是否具名。</p></div><p>先採試用結束後邀請填寫，前台只標示行業與公司人數，不公開公司名稱。</p><p class="mut">數產署</p></li>
+<li><div><b>業者長文用哪種輸入框</b><p>須知的應用情境、產品特色與試用說明都是一格文字，每家寫法不同。</p></div><p>採富文字，只開放小標、段落、粗體、清單、連結與圖片。版面不從文字裡抽數字或做色塊。<a href="product.html?id=xiangjia&as=guest&src=1">看資料來源標示</a></p><p class="mut">執行單位、建置廠商</p></li>
+</ol>
+<div class="late"><b>舊版 mockup 移除的內容</b>　「AIEC 六項指標全數通過」與勾號（須知明訂不設合格門檻，也不核發標章）；付費客戶數、資料儲存位置、責任歸屬、高風險加審、資料可攜（須知沒有這些欄位）。</div></section>
+</main>
+<footer><div class="w"><p>依據：需求說明書 v6（清稿版）、AI市集上架遴選申請須知 1151228 版。頁面中的產品、廠商與數值均為示意。</p></div></footer>
+<script>{
+const N={A:['直接顯示','照填寫內容呈現'],B:['整理後顯示','轉成標籤、摘要或圖'],C:['提供下載','檔案公開下載'],D:['不公開','只留在審查後台']};
+const M=[
+['附表1　申請單位基本資料'],
+['公司名稱','A','列表、產品頁','供應商名稱'],
+['統一編號','A','產品頁／供應商','方便企業查核登記資料'],
+['公司地址','B','產品頁／供應商','只顯示縣市'],
+['設立登記日期','A','產品頁／供應商',''],
+['公司官網','A','產品頁／供應商','連至業者網站'],
+['公司簡介（營業項目、主要產品、銷售區域、獲獎）','B','產品頁／供應商','編成一段簡介'],
+['相關認證與期限（ISO 27001、27701、42001、其他）','B','產品頁／右側資訊','認證名稱加有效期限；過期自動隱藏'],
+['員工人數、實收資本額','D','','供資格審查，對選購幫助有限'],
+['稅籍與營業登記項目','D','','供資格審查'],
+['代表人姓名、職稱','D','','個人資料'],
+['專案聯絡人（姓名、職稱、電話、手機、電子郵件）','D','','個人資料；企業改用平台私訊聯絡'],
+['附表2　模型揭露與上架檢測'],
+['產品版本','A','產品頁／AI 模型','也用來比對檢測版本；不同時顯示提醒'],
+['基底模型名稱與版本（含參數量）','A','產品頁／AI 模型','須知要求揭露模型資訊'],
+['模型開發者／提供者','A','產品頁／AI 模型',''],
+['AI 模型類型','B','列表篩選、產品頁','轉成標籤；也決定是否有檢測區塊'],
+['支援部署環境、混合部署','B','列表篩選、產品頁','轉成標籤'],
+['申請檢測項目（必測、選測）','B','產品頁／檢測結果','決定要列哪幾項；沒選測的不出現'],
+['檢測結果級距（檢測單位產出）','B','產品頁／檢測結果、首頁示範','對話型顯示前標、均標、後標或「答題率未達60%」；影像辨識顯示「已完成檢測」；不寫「通過」'],
+['上架檢測報告（檢測單位產出）','C','產品頁／檢測結果','PDF 下載，免登入；標示檢測版本與日期'],
+['影像辨識任務說明','B','產品頁／檢測結果','一句話，例如「安全帽物件偵測」'],
+['測試影像張數與來源','D','','前台不列，屬檢測報告的細節'],
+['測試介接方式（API、Docker、存取帳號或金鑰）','D','','含存取憑證，檢測後應刪除'],
+['輸入輸出格式、技術文件、測試情境、可配合時間','D','','僅供檢測單位使用'],
+['系統提示設定、模型限制與參數','D','','可能涉及營業秘密與資安'],
+['影像格式、標註資料、輸出欄位與門檻','D','','僅供檢測單位使用'],
+['自評（足夠、不足、未提供、缺漏）','D','','送件完整度檢查，公開容易誤解為品質'],
+['附表3　產品功能及實績'],
+['產品名稱（中、英文）','A','三頁皆有',''],
+['版本發布時間','A','產品頁／AI 模型',''],
+['產品應用情境','A','產品頁／產品介紹','富文字，原樣顯示，放在介紹第一段'],
+['產品應用類別（至多3項）','B','首頁、列表篩選、產品頁','網站的主要分類'],
+['適用行業別','B','列表篩選、產品頁','轉成標籤'],
+['適用企業規模','B','列表篩選、產品頁','連續級距合併，例如「10–200 人」'],
+['是否代理經銷','B','列表、產品頁','標示原廠、代理經銷或整合式'],
+['原廠名稱、國別','A','產品頁／供應商','代理或整合式才出現'],
+['原廠統編、授權證明','D','','供審查'],
+['AI主要功能及規格、解決哪些企業問題','A','產品頁／產品介紹','富文字，原樣顯示；分成兩段'],
+['成功應用案例及效益','A','產品頁／產品介紹','富文字，原樣顯示，不抽出數字另外設計；客戶名稱需取得同意，否則去識別化'],
+['產品價格、計價模式','A','列表、產品頁','顯示含稅總價、期間、帳號數或單位'],
+['額外費用','A','產品頁／價格','固定顯示有或無；項目與金額放在「價格說明」富文字'],
+['搭配硬體設備','A','產品頁／價格','放在「價格說明」富文字；沒有則寫「無」'],
+['產品官方介紹連結','A','產品頁／按鈕','登入後前往，並記錄導流'],
+['市場實績佐證（合約、發票）','D','','含客戶與成交金額'],
+['資安檢測報告（原始碼、弱點掃描等）','B','產品頁／右側資訊','只顯示檢測項目與年月；報告可能含系統弱點細節，不公開；第三方部分可能免附原始碼檢測'],
+['操作展示說明影片','A','產品頁／圖片區','嵌入播放'],
+['免費試用或預約體驗（網址、期間、限制、方式）','A','列表篩選、產品頁','方式為固定欄位，可篩選；期間、限制與申請方式為富文字'],
+['暫不提供試用的原因','D','','前台只標示「未提供試用」'],
+['曾參與其他計畫','B','列表篩選、產品頁','轉成計畫標籤；「未曾參與」不顯示'],
+['服務水準五項（可用性、客服、補償、回應、復原點）','A','產品頁／服務水準','只有雲端產品顯示'],
+['附表4　切結書與同意書'],
+['切結事項、授權同意','D','','存於後台備查'],
+['個人資料蒐集同意','D','','存於後台備查']];
+const $=s=>document.querySelector(s),rows=M.filter(r=>r[1]);
+$('#sum').innerHTML=Object.entries(N).map(([k,[a,b]])=>`<div><strong>${rows.filter(r=>r[1]==k).length}</strong><b>${a}</b><p>${b}</p></div>`).join('');
+const draw=f=>{let h='';M.forEach((r,i)=>{if(!r[1]){let any=0;for(let j=i+1;M[j]&&M[j][1];j++)any|=!f||M[j][1]==f;if(any)h+=`<tr class="g"><td colspan="4">${r[0]}</td></tr>`}else if(!f||r[1]==f)h+=`<tr><td>${r[0]}</td><td><span class="c ${r[1]}">${N[r[1]][0]}</span></td><td>${r[2]||'後台'}</td><td>${r[3]}</td></tr>`});$('#m tbody').innerHTML=h;
+$('#fl').innerHTML=[['','全部'],...Object.entries(N).map(([k,v])=>[k,v[0]])].map(([k,n])=>`<button type="button" data-f="${k}" aria-pressed="${k==f}">${n}</button>`).join('')};
+$('#fl').onclick=e=>{const b=e.target.closest('button');if(b){const f=b.dataset.f;draw(f);$(`#fl [data-f="${f}"]`).focus()}};draw('');
+}</script></body></html>

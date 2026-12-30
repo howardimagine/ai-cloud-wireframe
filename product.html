@@ -62,7 +62,7 @@ ${p.sla?`<section class="sec" id="sla"><h2>服務水準</h2>${kv(p.sla)}</sectio
 <h1>${p.name}</h1><p class="tl"><span data-src="n">${p.tag}</span></p><p class="sm">${p.sup}（${p.role}）　<a href="#sup">供應商資訊</a></p>
 <div class="pr" data-src="f"><strong>${money(pr.n)}</strong>${pr.mode}，${pr.unit}，含稅<br><a class="sm" href="#price">${pr.extra?'另有額外費用':'無額外費用'}</a></div>
 <div class="mine" data-src="p" id="mine" hidden></div><div class="cta"><button class="btn p" data-go></button>${tr.t!='none'?'<button class="btn" data-msg>私訊供應商</button>':''}<button class="btn" data-out-site ${tr.t=='none'?'style="grid-column:1/-1"':''}>前往產品網站</button></div>
-${kv([['適用行業',p.inds.join('、')],['公司人數',sizeText(p.sizes)],['部署方式',p.deploy.join('、')],['上架檢測',t?'<a href="#test">看結果與報告</a>':'不在檢測範圍'],['資安檢測',`${p.sec}（${p.secd}）`],['公司認證',p.iso.map(([a,b])=>`${a}，有效至 ${b}`).join('<br>')]])}
+${kv([['適用行業',p.inds.join('、')],['公司人數',sizeText(p.sizes)],['部署方式',p.deploy.join('、')],['上架檢測',t?'<a href="#test">檢測結果與報告</a>':'不在檢測範圍'],['資安檢測',`${p.sec}（${p.secd}）`],['公司認證',p.iso.map(([a,b])=>`${a}，有效至 ${b}`).join('<br>')]])}
 <div class="pol" data-src="p"><b>可搭配的政策資源</b><a href="#" data-x>中小企業數位轉型補助，受理至 116/02/26</a></div></aside></div>
 <section style="padding-top:52px"><h2>其他相關產品</h2><div class="sim">${sim.map(x=>`<a href="?id=${x.id}">${art(x.art)}<b>${x.name}</b><p class="mut">${x.tag}</p></a>`).join('')}</div></section>`;
 const show=i=>{$('#view').innerHTML=i==2?'<div class="vid"><b>操作說明影片</b><span>1–5 分鐘，嵌入供應商提供的連結</span></div>':art(i?'report':p.art,p.name+(i?'報表畫面':'主要畫面'));$$('#th button').forEach((b,k)=>b.setAttribute('aria-pressed',k==i))};
