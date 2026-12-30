@@ -28,13 +28,12 @@ section:nth-of-type(2){margin-top:64px;padding-bottom:64px;background:var(--soft
 .rep .t{display:flex;justify-content:space-between;gap:12px;margin-bottom:24px;font-size:16px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:48px}
 .li a{display:flex;gap:16px;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}.li a:last-child{border:0}.li span{flex:none;color:var(--mut);font-size:16px}
-.diag{background:var(--soft);border-radius:var(--r);padding:48px 48px;display:flex;align-items:center;gap:32px;margin-top:64px}.diag div{flex:1}.diag p{margin-top:8px}.diag .btn{flex:none}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:24px 0 32px}
 .steps li{background:var(--soft);border-radius:var(--r);padding:24px;font-size:16px;line-height:1.55}.steps b{display:block;font-size:20px;margin-bottom:4px}
 .back{padding-top:64px}.back ul{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.back li a{display:block;height:100%;text-decoration:none;border:1px solid #BDBDBD;border-radius:var(--r);padding:24px 24px}.back li a:hover b{text-decoration:underline;text-underline-offset:4px}.back b{display:block;font-size:20px}
 @media(max-width:900px){.back ul{grid-template-columns:1fr;gap:12px}}
 .act{display:flex;flex-wrap:wrap;gap:12px}
-@media(max-width:900px){.hero .w{padding-top:48px}.hero h1{font-size:40px}.hero p{font-size:20px}.pic{gap:12px;padding:48px 0 48px}.dark .w,.two{grid-template-columns:1fr;gap:32px}.two{gap:48px}.new,.cats{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.diag{flex-direction:column;align-items:flex-start;padding:32px 24px;gap:16px}}
+@media(max-width:900px){.hero .w{padding-top:48px}.hero h1{font-size:40px}.hero p{font-size:20px}.pic{gap:12px;padding:48px 0 48px}.dark .w,.two{grid-template-columns:1fr;gap:32px}.two{gap:48px}.new,.cats{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}}
 @media(max-width:520px){.hero h1{font-size:32px;letter-spacing:-.01em}.hero p{font-size:16px}.pic{grid-template-columns:1fr 1fr;gap:12px;padding:32px 0 48px}.pic a{border-radius:var(--rc)}.pic a:nth-child(2){grid-column:1/-1;order:-1}section{padding-top:64px}section:nth-of-type(2){margin-top:64px;padding-bottom:64px}.cats{gap:12px}.cats a{padding:16px 16px}.cats b{font-size:20px}.new{grid-template-columns:1fr}.dark{padding:64px 0}.dark h2{font-size:32px}.rep{padding:24px 16px}.li a{flex-direction:column;gap:0}}
 </style></head><body data-p="home">
 <main id="main">
@@ -54,8 +53,6 @@ section:nth-of-type(2){margin-top:64px;padding-bottom:64px;background:var(--soft
 <p>檢測結果供選用參考，不是認證，也不是上架門檻。</p>
 <a class="more" href="market.html?test=1">有檢測報告的產品</a></div><div class="rep" id="rep"></div></div></div>
 
-<div class="w"><div class="diag" id="diag"><div><h2>數位診斷</h2><p>依所屬產業填寫問卷，取得數位化階段與相關產品。</p></div><a class="btn p" href="#" data-x>填寫問卷</a></div></div>
-
 <section class="w two"><div><div class="hd"><h2>政策資源</h2><a class="more" href="#" data-x>全部</a></div><div class="li">
 <a href="#" data-x>中小企業數位轉型補助（餐飲零售類）<span>受理至 116/02/26</span></a><a href="#" data-x>服務業 AI 導入診斷輔導<span>受理至 116/03/15</span></a><a href="#" data-x>AI 應用人才培訓課程<span>每月開班</span></a></div></div>
 <div><div class="hd"><h2>最新消息</h2><a class="more" href="#" data-x>全部</a></div><div class="li">
@@ -73,7 +70,6 @@ $('#cats').innerHTML=CATS.map((c,i)=>`<a href="${F.market}?cat=${c}"><b>${c}</b>
 $('#new').innerHTML=[...P].sort((a,b)=>b.upd.localeCompare(a.upd)).slice(0,4).map(p=>`<a href="${url(p)}">${art(p.art)}<b>${p.name}</b><p class="mut">${p.tag}</p><p class="pr">${money(p.price.n)}<span class="mut sm">　${p.price.mode}</span></p><p class="sm">${trialText(p.trial)}</p></a>`).join('');
 if(ST.in){const m=F.member,L=[];if(ST.un.length)L.push([m+'#msg',`${ST.un.length} 則未讀訊息`,`${by(ST.un[0]).sup}已回覆`]);
 for(const [id,t] of Object.entries(ST.tr))if(t.s=='on'||t.s=='wait'){const s=trialState(id);L.push([m+'#use',by(id).name+s[0],s[1]])}
-$('#back').hidden=false;$('#back').innerHTML=`<div class="hd"><h2>${ME.co}的待辦與試用</h2><a class="more" href="${m}">會員專區</a></div><ul>${L.slice(0,3).map(([u,a,b])=>`<li><a href="${u}"><b>${a}</b><span class="mut">${b}</span></a></li>`).join('')}</ul>`;
-const g=ME.diag;$('#diag').innerHTML=`<div><h2>數位診斷結果：${g.score} 分，${g.stage}階段</h2><p>${g.date} 填答，同產業平均 ${g.avg} 分。建議項目：${g.next}。</p></div><a class="btn p" href="${m}#home">推薦產品</a>`}
+$('#back').hidden=false;$('#back').innerHTML=`<div class="hd"><h2>${ME.co}的待辦與試用</h2><a class="more" href="${m}">會員專區</a></div><ul>${L.slice(0,3).map(([u,a,b])=>`<li><a href="${u}"><b>${a}</b><span class="mut">${b}</span></a></li>`).join('')}</ul>`;}
 const x=by('xiangjia');$('#rep').innerHTML=`<div class="t"><b>${x.name} ${x.test.ver}</b><span class="mut">${x.test.date} 檢測</span></div>${levels(x.test.items)}`;
 }</script></body></html>

@@ -58,8 +58,8 @@ function draw(){
 }
 $('#fs').onchange=e=>{const i=e.target;S[i.dataset.k][i.checked?'add':'delete'](i.value);draw()};
 $('#s').onchange=draw;$('#f').onsubmit=e=>{e.preventDefault();q=$('#q').value.trim();draw()};
-if(ST.in){$('#tip').innerHTML=`<form id="af"><label for="aq"><b>AI 方案推薦</b></label><p class="mut sm">依輸入的需求，以及公司的產業、人數與診斷結果推薦</p><div class="find"><input id="aq" value="門市備料數量預測"><button>推薦</button></div></form><div id="ar" role="status"></div>`;
+if(ST.in){$('#tip').innerHTML=`<form id="af"><label for="aq"><b>AI 方案推薦</b></label><p class="mut sm">依輸入的需求，以及公司的產業與人數推薦</p><div class="find"><input id="aq" value="門市備料數量預測"><button>推薦</button></div></form><div id="ar" role="status"></div>`;
  $('#af').onsubmit=e=>{e.preventDefault();$('#ar').innerHTML=`<p class="sm mut">示意回覆：固定顯示這兩項，實際由 AI 依需求產生</p>${ME.rec.map(([id,w])=>`<a href="${url(prod(id))}"><b>${prod(id).name}</b>　${prod(id).tag}<br><span class="mut sm">推薦理由：${w}</span></a>`).join('')}`}}
-else $('#ai').onclick=()=>loginDialog('登入後使用 AI 方案推薦','系統依公司資料與診斷結果推薦產品，需先登入企業會員。');
+else $('#ai').onclick=()=>loginDialog('登入後使用 AI 方案推薦','系統依公司資料推薦產品，需先登入企業會員。');
 if(innerWidth<=1000)$('#flt').open=false;draw();
 }</script></body></html>

@@ -3,8 +3,7 @@ const TODAY='115/12/28';
 const addDay=(s,n)=>{const [y,m,d]=s.split('/').map(Number),t=new Date(y+1911,m-1,d+n);return [t.getFullYear()-1911,t.getMonth()+1,t.getDate()].map((x,i)=>i?String(x).padStart(2,'0'):x).join('/')};
 const dayGap=(a,b)=>{const f=s=>{const [y,m,d]=s.split('/').map(Number);return Date.UTC(y+1911,m-1,d)};return Math.round((f(b)-f(a))/864e5)};
 const ME={co:'禾日餐飲',full:'禾日餐飲股份有限公司',no:'00000000（示意）',addr:'臺中市（示意）',ind:'住宿及餐飲業',size:'21–50人',mail:'demo@example.com',
- diag:{date:'115/12/15',score:58,avg:52,stage:'流程數位化',next:'備料與排班作業'},
- rec:[['xiangjia','餐飲業，診斷項目「備料與庫存」得分最低'],['danju','診斷項目「請款與結帳」以人工登打為主']]};
+ rec:[['xiangjia','適用住宿及餐飲業，公司人數相符'],['danju','不限產業，公司人數相符']]};
 const SEED=()=>({in:true,
  tr:{yingda:{s:'on',code:'YD-4K7M-1218',got:'115/12/18',from:'115/12/20',to:'116/01/03'},paiban:{s:'wait',code:'PB-9T2R-1226',got:'115/12/26',by:'116/01/09'},tingxie:{s:'end',code:'TX-3H8W-1129',got:'115/11/29',from:'115/12/01',to:'115/12/08'}},
  rec:[['115/12/26','paiban','領取試用憑證','待開通'],['115/12/20','yingda','開通試用','已開通'],['115/12/18','yingda','前往產品網站','已前往'],['115/12/18','yingda','領取試用憑證','已開通'],['115/12/01','tingxie','開通試用','已結束'],['115/11/29','tingxie','領取試用憑證','已開通'],['115/10/05','danju','訂閱','使用中']],

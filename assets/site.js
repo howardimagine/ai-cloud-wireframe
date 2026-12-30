@@ -28,7 +28,7 @@ const art=(k,t='')=>`<svg viewBox="0 0 640 400" font-family="'Noto Sans TC','Pin
 const drop=(t,k,g)=>`<div class="has"><button type="button" aria-expanded="false" class="${on==k?'on':''}">${t}</button><div class="drop">${g.map(([h,l])=>`<div><b>${h}</b>${l.map(([n,u])=>`<a ${u?`href="${u}"`:X}>${n}</a>`).join('')}</div>`).join('')}</div></div>`;
 document.body.insertAdjacentHTML('afterbegin',`<a class="skip" href="#main">跳到主要內容</a><div class="demo">線框稿，非正式網站，內容均為示意<span><a href="compare.html">前台 demo 對照</a><a href="fields.html">須知與欄位</a></span></div><header><div class="w"><a class="logo" href="${F.home}">AI雲平台</a><nav class="main" id="nav" aria-label="主選單">
 ${drop('AI市集','market',[['產品查詢',[['全部產品',F.market],['可免費試用',m('trial=free')],['有上架檢測報告',m('test=1')],['AI 方案推薦']]],['依部門',CATS.map(c=>[c,m('cat='+c)])],['政府計畫實證',[['智慧雨林計畫',m('plan=智慧雨林計畫')],['中企署 SME AI',m('plan=中企署 SME AI')],['產發署 AI 工具庫',m('plan=產發署 AI 工具庫')]]]])}
-<div><a ${X}>數位診斷</a></div>${drop('產業沙盒','',[['模型訓練沙盒',[['沙盒介紹'],['我的專案'],['成果輸出申請']]]])}${drop('元件庫','',[['資料集',[['瀏覽資料集'],['註冊資料集']]]])}<div><a ${X}>政策資源</a></div></nav>
+${drop('產業沙盒','',[['模型訓練沙盒',[['沙盒介紹'],['我的專案'],['成果輸出申請']]]])}${drop('元件庫','',[['資料集',[['瀏覽資料集'],['註冊資料集']]]])}<div><a ${X}>政策資源</a></div></nav>
 <div class="acct" id="acct"></div><button class="btn burger" type="button" aria-expanded="false" aria-controls="nav">選單</button></div></header>`);
 document.body.insertAdjacentHTML('beforeend',`<footer><div class="w"><b>AI雲平台｜數位發展部數位產業署</b><nav aria-label="頁尾">${['關於平台','上架須知','上架檢測說明','常見問題','網站導覽','隱私權政策','資訊安全政策','無障礙聲明'].map(t=>`<a ${X}>${t}</a>`).join('')}</nav><p class="mut">產品資訊由供應商提供並經遴選審查，交易與服務由供應商負責。</p></div></footer><dialog id="dlg" aria-labelledby="dt"></dialog>`);
 header();
