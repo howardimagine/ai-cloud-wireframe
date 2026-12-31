@@ -21,6 +21,7 @@ body{background:var(--soft)}
 .box{background:#fff;border-radius:var(--r);padding:24px;position:sticky;top:calc(16px + var(--dt))}
 .box h1{font-size:36px;letter-spacing:-.01em;margin-top:12px}.box .tl{font-size:20px;line-height:1.5;margin:4px 0 8px}
 .pr{margin-top:16px;border-top:2px solid var(--ink);padding-top:12px}.pr strong{font-size:36px;letter-spacing:-.01em;line-height:1.25;display:block}
+.pk{border-top:2px solid var(--ink)}.pk li{display:grid;grid-template-columns:1fr auto;gap:8px 24px;padding:16px 0;border-bottom:1px solid var(--line)}.pk h3{margin:0 0 8px}.pk .am{text-align:right}.pk .am strong{display:block;font-size:24px;line-height:1.35}.pk .ds{grid-column:1/-1}.pk+p{margin-top:12px}
 .mine{background:var(--soft);border-radius:var(--rc);padding:12px 16px;margin-top:16px;font-size:16px}.mine b{display:block}
 .cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 24px}.cta .btn{padding:0 12px}.cta .p{grid-column:1/-1;min-height:52px;font-size:16px}
 .box a:not(.tag),.kv a{color:var(--od)}
@@ -29,9 +30,9 @@ body{background:var(--soft)}
 #trial .btn{margin-top:24px!important}
 .sim{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.sim a{text-decoration:none;background:#fff;border-radius:var(--r);overflow:hidden;padding-bottom:24px}.sim svg{margin-bottom:16px}.sim a>:not(svg){margin-inline:24px}.sim b{font-size:20px;display:block}.sim a:hover b{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:1000px){.lay{display:flex;flex-direction:column;align-items:stretch;gap:16px}.box{position:static;order:-1}}
-@media(max-width:560px){.sim{grid-template-columns:1fr}.kv div{grid-template-columns:104px 1fr}.sec{padding:24px 16px}.box{padding:24px 16px}.box h1{font-size:36px}.shot{padding:12px}.tabs button{padding:0 4px;font-size:14px}.th button{width:31%}}
+@media(max-width:560px){.pk li{grid-template-columns:1fr}.pk .am{text-align:left}.sim{grid-template-columns:1fr}.kv div{grid-template-columns:104px 1fr}.sec{padding:24px 16px}.box{padding:24px 16px}.box h1{font-size:36px}.shot{padding:12px}.tabs button{padding:0 4px;font-size:14px}.th button{width:31%}}
 </style></head><body data-p="market"><main id="main" class="w"></main>
-<script src="assets/data.js?v=41d31d99"></script><script src="assets/member.js?v=490dc4c9"></script><script src="assets/site.js?v=42ef1edc"></script><script>{
+<script src="assets/data.js?v=f1675be3"></script><script src="assets/member.js?v=490dc4c9"></script><script src="assets/site.js?v=42ef1edc"></script><script>{
 const p=P.find(x=>x.id==new URLSearchParams(location.search).get('id'))||P[0],t=p.test,tr=p.trial,pr=p.price;
 document.title=p.name+'｜AI市集';
 const kv=(a,s='f')=>`<dl class="kv" data-src="${s}">${a.filter(x=>x&&x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
@@ -46,7 +47,7 @@ $('#main').innerHTML=`<div class="crumb"><a href="${F.home}">首頁</a>　/　<a
 <section class="sec txt" id="intro">${[['應用情境','scen'],['主要功能與規格','spec'],['解決的問題','solve'],['成功案例與效益','cases']].map(([h,k])=>`<h2>${h}</h2>${rt(k)}`).join('')}<p class="sm mut" style="margin-top:24px">以上內容由供應商提供。</p></section>
 </div>
 <div class="panel" role="tabpanel" id="panel1" aria-labelledby="tab1">
-<section class="sec" id="price"><h2>價格</h2>${kv([['產品價格',`<b>${money(pr.n)}</b>（含稅），${pr.unit}`],['計價方式',pr.mode],['額外費用',pr.extra?'有，內容見價格說明':'無']])}<h3>價格說明</h3>${rt('price')}</section>
+<section class="sec" id="price"><h2>計價方案</h2><ul class="pk">${p.pk.map(k=>`<li><div><h3 data-src="f">${k.name}</h3><p class="tags" data-src="f">${k.rec&&p.pk.length>1?'<span class="tag plan">推薦</span>':''}<span class="tag">${k.mode}</span></p></div><p class="am" data-src="f"><strong>${money(k.n)}</strong>${k.unit}</p><p class="ds" data-src="v">${k.desc}</p></li>`).join('')}</ul><p class="sm mut">價格均含稅。</p><h3>額外費用</h3>${p.fee.length?kv(p.fee.map(([a,b,c])=>[a,b+(c?`（${c}）`:'')])):'<p data-src="f">無</p>'}<h3>搭配硬體</h3><p data-src="v">${p.hw}</p></section>
 ${tr.t!='none'?`<section class="sec" id="trial"><h2>${tr.t=='free'?'免費試用':'預約體驗'}</h2>${tr.t=='free'?`<h3>期間與功能限制</h3>${rt('trial')}<h3>申請方式</h3>`:''}${rt('how')}<button class="btn p" data-go style="margin-top:16px"></button></section>`:''}
 </div>
 <div class="panel" role="tabpanel" id="panel2" aria-labelledby="tab2">
@@ -60,7 +61,7 @@ ${p.sla?`<section class="sec" id="sla"><h2>服務水準</h2>${kv(p.sla)}</sectio
 </div>
 <aside class="box"><div class="tags" data-src="f">${p.plans.map(x=>`<a class="tag plan" href="${F.market}?plan=${x}">${x}</a>`).join('')}${p.cats.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
 <h1>${p.name}</h1><p class="tl"><span data-src="n">${p.tag}</span></p><p class="sm">${p.sup}（${p.role}）　<a href="#sup">供應商資訊</a></p>
-<div class="pr" data-src="f"><strong>${money(pr.n)}</strong>${pr.mode}，${pr.unit}，含稅<br><a class="sm" href="#price">${pr.extra?'另有額外費用':'無額外費用'}</a></div>
+<div class="pr" data-src="f"><strong>${money(pr.n)}</strong>${[pr.mode,pr.unit,'含稅'].filter(Boolean).join('，')}<br><a class="sm" href="#price">${p.pk.length>1?`共 ${p.pk.length} 種方案，`:''}${p.fee.length?'另有額外費用':'無額外費用'}</a></div>
 <div class="mine" data-src="p" id="mine" hidden></div><div class="cta"><button class="btn p" data-go></button>${tr.t!='none'?'<button class="btn" data-msg>私訊供應商</button>':''}<button class="btn" data-out-site ${tr.t=='none'?'style="grid-column:1/-1"':''}>前往產品網站</button></div>
 ${kv([['適用行業',p.inds.join('、')],['公司人數',sizeText(p.sizes)],['部署方式',p.deploy.join('、')],['上架檢測',t?'<a href="#test">檢測結果與報告</a>':'不在檢測範圍'],['資安檢測',`${p.sec}（${p.secd}）`],['公司認證',p.iso.map(([a,b])=>`${a}，有效至 ${b}`).join('<br>')]])}
 <div class="pol" data-src="p"><b>可搭配的政策資源</b><a href="#" data-x>中小企業數位轉型補助，受理至 116/02/26</a></div></aside></div>

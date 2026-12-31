@@ -16,7 +16,7 @@ body{background:linear-gradient(var(--ink) 360px,var(--soft) 0)}
 .two2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){#main{padding-top:24px}.card{padding:24px 24px}.sw{padding:16px 24px}}
 </style></head><body data-p="login"><main id="main" class="w"></main>
-<script src="assets/data.js?v=41d31d99"></script><script src="assets/member.js?v=490dc4c9"></script><script src="assets/site.js?v=42ef1edc"></script><script>{
+<script src="assets/data.js?v=f1675be3"></script><script src="assets/member.js?v=490dc4c9"></script><script src="assets/site.js?v=42ef1edc"></script><script>{
 const U=new URLSearchParams(location.search),n=U.get('next')||'',ok=[F.home,F.market,F.product,F.member].some(f=>n==f||n.startsWith(f+'?')||n.startsWith(f+'#')),next=ok?n:F.member;
 const go=()=>{signIn();location.href=next};
 const fld=(l,v,t='text',h='')=>`<label class="fd">${l}${h?`<small>${h}</small>`:''}<input type="${t}" value="${v}" readonly autocomplete="off"></label>`;
