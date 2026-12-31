@@ -32,7 +32,7 @@ body{background:var(--soft)}
 @media(max-width:1000px){.lay{display:flex;flex-direction:column;align-items:stretch;gap:16px}.box{position:static;order:-1}}
 @media(max-width:560px){.pk li{grid-template-columns:1fr}.pk .am{text-align:left}.sim{grid-template-columns:1fr}.kv div{grid-template-columns:104px 1fr}.sec{padding:24px 16px}.box{padding:24px 16px}.box h1{font-size:36px}.shot{padding:12px}.tabs button{padding:0 4px;font-size:14px}.th button{width:31%}}
 </style></head><body data-p="market"><main id="main" class="w"></main>
-<script src="assets/data.js?v=f1675be3"></script><script src="assets/member.js?v=490dc4c9"></script><script src="assets/site.js?v=42ef1edc"></script><script>{
+<script src="assets/data.js?v=6d2b579d"></script><script src="assets/member.js?v=490dc4c9"></script><script src="assets/site.js?v=42ef1edc"></script><script>{
 const p=P.find(x=>x.id==new URLSearchParams(location.search).get('id'))||P[0],t=p.test,tr=p.trial,pr=p.price;
 document.title=p.name+'｜AI市集';
 const kv=(a,s='f')=>`<dl class="kv" data-src="${s}">${a.filter(x=>x&&x[1]).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
@@ -55,7 +55,7 @@ ${tr.t!='none'?`<section class="sec" id="trial"><h2>${tr.t=='free'?'免費試用
 ${t.ver!=p.ver?`<div class="note warn">目前產品為 ${p.ver}，以下是 ${t.ver} 的檢測結果。</div>`:''}${levels(t.items)}
 <p class="mut" style="margin-top:24px">詳見檢測報告。</p></div>`:`<p>本年度的上架檢測對象是「大型語言模型對話型」與「影像辨識」產品。${p.name}屬於「${p.kind.replace('・','，')}」，不在檢測範圍，因此沒有檢測報告。</p>`}</section>
 <section class="sec" id="model"><h2>AI 模型</h2>${kv([['AI 類型',p.kind],['使用模型',p.base],['模型開發者',p.dev],['產品版本',`${p.ver}（${p.rel} 發布）`],['部署方式',p.deploy.join('、')],['混合部署',p.hybrid?'支援':'不支援']])}</section>
-<section class="sec" id="sup"><h2>供應商</h2><div class="rt" data-src="v"><p>${p.about}</p></div><div style="margin-top:16px">${kv([['公司名稱',p.sup+'股份有限公司'],['統一編號','00000000（示意）'],['所在縣市',p.city],['設立日期',p.since],['產品來源',p.role],p.maker&&['原廠',p.maker]])}</div></section>
+<section class="sec" id="sup"><h2>供應商</h2><div class="rt" data-src="v"><p>${p.about}</p></div><div style="margin-top:16px">${kv([['公司名稱',p.sup+'股份有限公司'],['統一編號','00000000（示意）'],['產品來源',p.role],p.maker&&['原廠',p.maker]])}</div></section>
 ${p.sla?`<section class="sec" id="sla"><h2>服務水準</h2>${kv(p.sla)}</section>`:''}
 </div>
 </div>
