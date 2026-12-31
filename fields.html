@@ -17,8 +17,8 @@ section{padding-top:48px}section>p{max-width:46em;margin:8px 0 0}
 .sc{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.6}th{text-align:left;border-bottom:2px solid var(--ink);padding:8px 12px 8px 0;white-space:nowrap}td{border-bottom:1px solid var(--line);padding:8px 12px 8px 0;vertical-align:top}
 td:first-child{font-weight:400}tr.g td{background:var(--soft);font-weight:700;padding:8px 12px;border:0}
 .pg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}.pg .im{display:block;height:300px;overflow:hidden;border:1px solid var(--line);border-radius:var(--rt);margin-bottom:12px}.pg h3{font-size:20px}.pg li{padding:4px 0;font-size:14px}.pg img{width:100%}
-.ask{counter-reset:a;border-top:2px solid var(--ink);margin-top:24px}.ask li{display:grid;grid-template-columns:1fr 1fr 190px;gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}.ask b{display:block;font-size:16px}.ask p{font-size:14px}
-@media(max-width:1000px){.map{grid-template-columns:1fr 1fr}.r2,.pg{grid-template-columns:1fr}.ask li{grid-template-columns:1fr;gap:8px}}
+.ask{counter-reset:a;border-top:2px solid var(--ink);margin-top:24px}.ask li{padding:12px 0;border-bottom:1px solid var(--line)}.ask b{display:block;font-size:16px}
+@media(max-width:1000px){.map{grid-template-columns:1fr 1fr}.r2,.pg{grid-template-columns:1fr}}
 @media(max-width:560px){.map,.wide ul{grid-template-columns:1fr}.cover h1{font-size:36px}}
 @media print{.jump{display:none}.cover,.b,.root{print-color-adjust:exact}tr{break-inside:avoid}}
 .docs{border-bottom:1px solid var(--line)}.docs .w{display:flex;flex-wrap:wrap;gap:0 24px}.docs a{padding:12px 0;text-decoration:none;border-bottom:3px solid transparent}.docs a[aria-current]{font-weight:700;border-color:#171717}
@@ -58,19 +58,19 @@ td:first-child{font-weight:400}tr.g td{background:var(--soft);font-weight:700;pa
 <div><a class="im" href="product.html?id=xiangjia&as=member&do=trial"><img src="assets/preview_trial.png?v=099f13c0" alt="領取試用憑證畫面"></a><h3><a href="product.html?id=xiangjia&as=member&do=trial">領取試用憑證</a></h3><ul><li>領取前列出期間、限制與資料處理方式</li><li>同意提供公司名稱與信箱後才發憑證</li><li><a href="product.html?id=gongan&as=member&do=trial">預約體驗</a>改為選擇時段</li></ul><p class="sm mut">需求書 4-1-2、4-2-1</p></div></div>
 <div class="sc" style="margin-top:24px" tabindex="0" role="region" aria-label="登入前後差異表"><table><thead><tr><th>位置</th><th>登入前</th><th>登入後</th></tr></thead><tbody><tr><td>頁首</td><td>我要上架、登入／註冊</td><td>未讀訊息數、公司名稱選單（會員專區、登出）</td></tr><tr><td>首頁</td><td>搜尋與分類</td><td>多一排待辦與試用：未讀訊息、試用中、待開通</td></tr><tr><td>AI市集</td><td>AI 推薦按鈕，按下後請使用者登入</td><td>可直接輸入需求；使用中的產品標示「試用中」「待開通」等狀態</td></tr><tr><td>產品頁</td><td>試用、私訊、前往網站都先說明為何要登入</td><td>領取憑證、選預約時段、私訊；按鈕與提示跟著試用狀態改變</td></tr></tbody></table></div></section>
 
-<section id="s4"><h2>待確認事項</h2><p>須知與需求書有幾處對不起來，會直接影響前台畫面。以下附上本版設計先採用的做法。</p>
+<section id="s4"><h2>待確認事項</h2>
 <ol class="ask">
-<li id="q1"><div><b>1. 級距切點與影像辨識的呈現</b><p>須知訂出前標、均標、後標，但沒寫各級距的切點。影像辨識只列指標，沒有級距。</p></div><p>目前要求只顯示報告檔名，是否加上級距待討論。本版先顯示對話型的級距。影像辨識先標「已完成檢測」。須知明訂不設通過門檻，因此不寫「通過」。</p><p class="mut">數產署、專責單位</p></li>
-<li id="q2"><div><b>2. 產品摘要怎麼來</b><p>須知沒有一句話介紹的欄位。</p></div><p>業者不用多填一次，與建置廠商確認能否用 AI 從已填內容產生摘要。本版以示意文字呈現。</p><p class="mut">建置廠商</p></li>
-<li id="q3"><div><b>3. 須知沒有收產品圖</b><p>附表3只收影片連結，附表4卻授權使用系統畫面。</p></div><p>後台欄位表已加入產品圖片，可上傳多張並設定主圖。附表3需同步增列。</p><p class="mut">執行單位</p></li>
-<li id="q4"><div><b>4. 試用名額沒有填報欄位</b><p>需求書 4-1 要顯示剩餘名額並核發憑證，須知只問試用期間與限制。</p></div><p>本版不顯示名額。若要做，附表3需增列名額數、單位、期間與名額來源。</p><p class="mut">數產署、執行單位</p></li>
-<li id="q5"><div><b>5. 客戶 Logo 的授權</b><p>後台欄位表加入客戶 Logo，須知與切結書沒有客戶商標的授權條款。</p></div><p>先列為選填。建議在附表4補上「已取得客戶同意」的切結。</p><p class="mut">執行單位、法務</p></li>
-<li id="q6"><div><b>6. 信任維度不同</b><p>需求書要標示「可解釋性」等供應商事實揭露；須知檢測的是透明性、隱私、AI資安、公平性、可靠性，沒有可解釋性欄位。</p></div><p>本版依須知。透明性由「AI 模型」區塊的模型揭露呈現，不給分數。</p><p class="mut">數產署</p></li>
-<li id="q7"><div><b>7. 資安檢測與公司認證的公開依據</b><p>切結書同意公開的是產品介紹、畫面、影片與上架檢測結果，沒有列出資安檢測摘要、ISO 認證與公司資料。</p></div><p>本版只顯示檢測項目與年月，不提供檔案。建議在附表4補上公開欄位清單。</p><p class="mut">執行單位、法務</p></li>
-<li id="q8"><div><b>8. 試用憑證的期限與領取上限</b><p>需求書要求每家企業有領取上限、憑證有效期，但沒有寫天數與次數。</p></div><p>示意以 14 天內開通、每項產品領一次呈現。</p><p class="mut">數產署、執行單位</p></li>
-<li id="q9"><div><b>9. 評價怎麼公開</b><p>需求書要有服務評價功能，沒有寫是否具名。</p></div><p>先採試用結束後邀請填寫，前台只標示行業與公司人數，不公開公司名稱。</p><p class="mut">數產署</p></li>
-<li id="q10"><div><b>10. 業者長文用哪種輸入框</b><p>須知的應用情境、產品特色與試用說明都是一格文字，每家寫法不同。</p></div><p>採富文字，只開放小標、段落、粗體、清單、連結與圖片。版面不從文字裡抽數字或做色塊。<a href="product.html?id=xiangjia&as=guest&src=1">看資料來源標示</a></p><p class="mut">執行單位、建置廠商</p></li>
-<li id="q11"><div><b>11. 其他類型的產品要不要檢測</b><p>須知正文不再限定只檢測對話型與影像辨識，但附表2 的檢測項目仍只有這兩類。</p></div><p>本版依附表2，語音、文件辨識等其他類型標示「不在檢測範圍」。</p><p class="mut">數產署、專責單位</p></li>
+<li id="q1"><b class="q">1. 級距切點與影像辨識的呈現</b></li>
+<li id="q2"><b class="q">2. 產品摘要怎麼來</b></li>
+<li id="q3"><b class="q">3. 須知沒有收產品圖</b></li>
+<li id="q4"><b class="q">4. 試用名額沒有填報欄位</b></li>
+<li id="q5"><b class="q">5. 客戶 Logo 的授權</b></li>
+<li id="q6"><b class="q">6. 信任維度不同</b></li>
+<li id="q7"><b class="q">7. 資安檢測與公司認證的公開依據</b></li>
+<li id="q8"><b class="q">8. 試用憑證的期限與領取上限</b></li>
+<li id="q9"><b class="q">9. 評價怎麼公開</b></li>
+<li id="q10"><b class="q">10. 業者長文用哪種輸入框</b></li>
+<li id="q11"><b class="q">11. 其他類型的產品要不要檢測</b></li>
 </ol>
 <div class="late"><b>舊版 mockup 移除的內容</b>　「AIEC 六項指標全數通過」與勾號（須知明訂不設合格門檻，也不核發標章）；付費客戶數、資料儲存位置、責任歸屬、高風險加審、資料可攜（須知沒有這些欄位）。</div></section>
 </main>
